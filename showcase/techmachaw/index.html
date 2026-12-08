@@ -4,120 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TechMachaw — marketing maths, made free</title>
-<meta name="claude:search" content="A cinematic, scroll-driven homepage for a marketing, AI and ecommerce guides publication. Scrolling gathers scattered dots of ad data into a glowing lightbulb, pulls apart a 3D stack of free marketing tools, slides guide categories sideways and draws a reach and frequency curve. It resembles an award-gallery style brand showcase site.">
+<meta name="claude:search" content="A dark, cinematic, scroll-driven homepage for a marketing, AI and ecommerce guides publication. Scrolling pushes the camera into a glowing circuit lightbulb, opens a narrow slit into a full-screen photo, floats a stack of glass tool slabs and pulls back from an aerial city at night. It resembles an award-gallery style brand film site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Lexend:wght@300;400;500&display=swap">
 <style>
-/* VOICE: a sharp media planner talking straight — confident, practical, no hype.
-   IDEA: the TechMachaw bulb — thousands of scattered ad data points come together into one bright idea.
-   PICTURE: one pinned canvas or 3D object per scene, moved only by the scroll.
-   COLOUR and TYPE: white, logo plum #8B3C7F, deep plum night, bulb-light yellow accent; Lexend throughout.
-   LAYOUT: full-bleed pinned scenes alternating light and plum, content capped at 1240px. */
-:root{--paper:#FFFFFF;--ink:#1A0F19;--plum:#8B3C7F;--night:#1F0C1C;--bulb:#FFC93C;--soft:#F6EEF4;--grey:#6E6170;--line:rgba(26,15,25,.12);
-  --f:"Lexend",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+/* VOICE: a brand film you scroll — dark, bold, few words, every one confident.
+   IDEA: the TechMachaw bulb — the camera pushes into the idea, then pulls back to the city it reaches.
+   PICTURE: full-bleed photoreal renders per scene, zoomed, unmasked and moved only by the scroll.
+   COLOUR and TYPE: near-black, white, logo plum #8B3C7F, filament gold #FFC93C; Unbounded display caps, Lexend body.
+   LAYOUT: pinned full-screen scenes, white split panels for contrast, content capped at 1240px. */
+:root{--black:#09060A;--white:#F7F4F6;--plum:#8B3C7F;--gold:#FFC93C;--grey:#9C8E9A;
+  --d:"Unbounded",system-ui,sans-serif;--f:"Lexend",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--f);font-weight:300;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--black);color:var(--white);font:300 17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+img{display:block}
+.cap{font-family:var(--d);font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;margin:0}
+.lbl{font:500 13px var(--f);color:var(--gold)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
-h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4.2vw,56px)}
-.night{background:var(--night);color:#fff}
-.mono{font-family:var(--mono);font-size:13px}
-.lbl{font-weight:500;font-size:14px;color:var(--plum)}
-.night .lbl{color:var(--bulb)}
 
-.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(4vw,16px);background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav img{height:30px;width:auto;display:block}
-.nav nav{display:flex;gap:24px;font-size:15px;font-weight:400}.nav nav a{text-decoration:none}
-.nav nav a:hover{color:var(--plum)}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--plum);color:#fff;text-decoration:none;font-weight:500;border-radius:99px;padding:10px 18px;font-size:14px;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px);background:#76306b}
-.btn:focus-visible,.nav a:focus-visible,.layers a:focus-visible{outline:3px solid var(--bulb);outline-offset:3px}
-@media(max-width:820px){.nav nav{display:none}.nav img{height:24px}}
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);background:linear-gradient(rgba(9,6,10,.75),transparent)}
+.nav img{height:26px;width:auto;filter:brightness(0) invert(1)}
+.nav nav{display:flex;gap:26px;font-size:14px;font-weight:400}.nav nav a{text-decoration:none;opacity:.8}.nav nav a:hover{opacity:1;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--black);text-decoration:none;font:500 14px var(--f);border-radius:99px;padding:11px 20px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.line{background:transparent;color:var(--white);border:1px solid rgba(247,244,246,.4)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:820px){.nav nav{display:none}.nav img{height:20px}}
 
 .scene{position:relative}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.fill{position:absolute;inset:0;width:100%;height:100%}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 
-.hero .copy{position:absolute;left:max(5vw,18px);bottom:11vh;max-width:min(640px,90vw)}
-.hero h1{font-size:clamp(44px,7.4vw,112px)}
-.hero h1 em{font-style:normal;color:var(--plum)}
-.hero p{font-size:clamp(17px,1.5vw,20px);max-width:40ch;margin:18px 0 0;color:#4a3e4b}
-.hero .two{position:absolute;left:max(5vw,18px);top:18vh;max-width:520px;opacity:0}
-.hero .two b{display:block;font-weight:800;font-size:clamp(34px,4.6vw,64px);line-height:1.02;letter-spacing:-.03em}
-.hero .two b:last-child{color:var(--plum)}
-.hint{position:absolute;left:50%;bottom:20px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--grey);font-size:13px}
-.hint span{width:1px;height:34px;background:currentColor;animation:drip 1.8s ease-in-out infinite;transform-origin:top}
-@keyframes drip{0%{scale:1 0}50%{scale:1 1}100%{scale:1 0}}
-@media(max-width:700px){.hint{display:none}.hero .copy{bottom:9vh}.hero .two{top:13vh}}
+.hero .bg{object-position:68% 55%;transform-origin:68% 62%}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(circle at 68% 62%,transparent 20%,rgba(9,6,10,.55) 75%)}
+.hero .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#FFE7A3,var(--gold) 35%,var(--plum) 90%);opacity:0}
+.hero .intro{position:absolute;left:max(5vw,18px);top:22vh;max-width:430px;text-shadow:0 2px 14px rgba(9,6,10,.9)}
+.hero .intro p{font-size:clamp(17px,1.4vw,20px);margin:14px 0 22px;color:#ddd2da}
+.word{position:absolute;left:0;right:0;bottom:4vh;display:flex;justify-content:space-between;padding:0 max(3vw,12px);font-family:var(--d);font-weight:900;font-size:clamp(34px,10.6vw,180px);line-height:.8;pointer-events:none}
+.word span{display:inline-block;will-change:transform}
+.hero .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;padding:0 18px}
+.hero .mid .cap{font-size:clamp(34px,6vw,96px);color:var(--black)}
+.hint{position:absolute;right:max(4vw,16px);top:50%;writing-mode:vertical-rl;font-size:12px;color:var(--grey);display:flex;align-items:center;gap:10px}
+.hint::after{content:"";width:1px;height:50px;background:currentColor}
+@media(max-width:700px){.hero .bg{object-position:72% 50%}.hero .intro{top:14vh}.hint{display:none}}
 
-.fillText .pin{display:grid;place-items:center}
-.fillText p{font-weight:700;font-size:clamp(26px,4.2vw,62px);line-height:1.14;max-width:1120px;margin:0;padding:0 max(5vw,18px);letter-spacing:-.02em}
-.fillText p span{opacity:.15;transition:opacity .25s}
-.fillText p span.on{opacity:1}.fillText p span.c{color:var(--bulb)}
+.state .pin{display:grid;place-items:center}
+.ghost{position:absolute;top:50%;left:0;translate:0 -50%;white-space:nowrap;font-family:var(--d);font-weight:900;font-size:clamp(120px,22vw,340px);color:transparent;-webkit-text-stroke:1px rgba(180,85,165,.35);will-change:transform}
+.lines{position:relative;padding:0 max(5vw,18px);max-width:1240px;width:100%}
+.lines .ln{overflow:hidden}
+.lines .ln span{display:block;font-family:var(--d);font-weight:800;font-size:clamp(20px,4.6vw,72px);line-height:1.08;letter-spacing:-.02em;transform:translateY(110%)}
+.lines .ln span em{font-style:normal;color:var(--gold)}
 
-.stackS .pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:4vw;padding:0 max(5vw,18px);max-width:1340px;margin:0 auto}
-.layers{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
-.layers li{border-bottom:1px solid var(--line);opacity:.35;transition:opacity .3s}
-.layers li.on{opacity:1}
-.layers a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:13px 0;text-decoration:none}
-.layers b{font-weight:500}.layers small{grid-column:1;color:var(--grey);font-size:14px}
-.layers i{font-style:normal;color:var(--plum);grid-row:1/3;grid-column:2;align-self:center}
-.stage{height:min(78vh,720px);perspective:1600px;display:grid;place-items:center}
-.stack{position:relative;width:min(44vmin,360px);aspect-ratio:1;transform-style:preserve-3d}
-.pl{position:absolute;inset:0;border-radius:16px;display:flex;align-items:flex-end;padding:16px;font:500 13px var(--f);box-shadow:0 30px 60px -22px rgba(31,12,28,.45);border:1px solid rgba(255,255,255,.18)}
-.pl:nth-child(1){background:var(--night);color:#e9d9e6;background-image:radial-gradient(rgba(255,255,255,.2) 1.2px,transparent 1.4px);background-size:14px 14px}
-.pl:nth-child(2){background:#5a2552;color:#f2e4ef;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 2px,transparent 2px 12px)}
-.pl:nth-child(3){background:var(--plum);color:#fff;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 22px)}
-.pl:nth-child(4){background:var(--soft);color:var(--ink);background-image:linear-gradient(90deg,transparent 48%,rgba(139,60,127,.2) 48% 52%,transparent 52%),linear-gradient(transparent 48%,rgba(139,60,127,.2) 48% 52%,transparent 52%)}
-.pl:nth-child(5){background:var(--bulb);color:var(--ink)}
-.pl:nth-child(5)::before{content:"";position:absolute;left:22%;right:22%;top:22%;bottom:34%;border-radius:50% 50% 40% 40%;border:3px solid var(--ink);background:radial-gradient(circle at 50% 40%,#fff6d6,transparent 70%)}
-@media(max-width:820px){.stackS .pin{grid-template-columns:1fr;align-content:center;gap:0}.stage{height:40vh;order:-1}.layers small{display:none}.layers a{padding:9px 0}.stackS h2{font-size:28px}}
+.split .pin{background:var(--white);color:var(--black)}
+.split .txt{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30%;padding:0 max(5vw,18px)}
+.split .txt .cap{font-size:clamp(30px,4.4vw,72px)}
+.split .txt p{max-width:30ch;justify-self:end;color:#4b3f49;margin:0}
+.slit{position:absolute;inset:0;clip-path:inset(18% 46% 18% 46% round 4px)}
+.slit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slit::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(9,6,10,.8));pointer-events:none}
+.slit .over{position:absolute;left:max(5vw,18px);bottom:10vh;max-width:640px;opacity:0;z-index:2}
+.slit .over .cap{font-size:clamp(34px,5.4vw,84px);color:var(--white)}
+@media(max-width:800px){.split .txt{grid-template-columns:1fr;align-content:space-between;padding-block:14vh 8vh;gap:0}.split .txt p{justify-self:start}}
 
-.hz .pin{display:flex;flex-direction:column;justify-content:center;gap:4vh}
+.tools .bg{object-position:60% 50%}
+.tools .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,6,10,.92) 0%,rgba(9,6,10,.6) 45%,rgba(9,6,10,0) 75%)}
+.tools .box{position:absolute;left:max(5vw,18px);top:50%;translate:0 -50%;width:min(560px,90vw)}
+.tools .box>.cap{font-size:clamp(24px,3vw,44px);margin:10px 0 28px}
+.tl{position:relative;height:250px}
+.tl a{position:absolute;inset:0;text-decoration:none;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s;pointer-events:none}
+.tl a.on{opacity:1;transform:none;pointer-events:auto}
+.tl b{display:block;font-family:var(--d);font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,60px);line-height:.95;letter-spacing:-.02em}
+.tl small{display:block;color:#d8ccd5;font-size:17px;margin:16px 0 18px;max-width:34ch}
+.tl i{font-style:normal;color:var(--gold);font-weight:500}
+.dots{display:flex;gap:8px;margin-top:8px}.dots i{width:28px;height:3px;background:rgba(247,244,246,.25);border-radius:2px;transition:background .3s}.dots i.on{background:var(--gold)}
+@media(max-width:700px){.tools .veil{background:linear-gradient(0deg,rgba(9,6,10,.95) 35%,rgba(9,6,10,.2) 80%)}.tools .box{top:auto;bottom:5vh;translate:none}.tl{height:220px}}
+
+.city .veil{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(9,6,10,.8),rgba(9,6,10,.15) 70%)}
+.city .copy{position:absolute;left:max(5vw,18px);top:46%;translate:0 -50%;max-width:620px}
+.city .big{font-size:clamp(64px,14vw,230px)}
+.city p{font-size:clamp(17px,1.5vw,21px);color:#e5dbe2;max-width:34ch;margin:16px 0 24px}
+.nums{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(247,244,246,.2);background:rgba(9,6,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nums div{padding:18px max(2vw,14px)}
+.nums b{display:block;font-family:var(--d);font-weight:800;font-size:clamp(26px,3.4vw,52px);line-height:1;color:var(--gold);white-space:nowrap}
+.nums span{font-size:14px;color:#d8ccd5}
+@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{padding:12px 14px}.city .copy{top:12vh;translate:none}}
+
+.hz .pin{display:flex;flex-direction:column;justify-content:center;gap:5vh}
 .hz .head{padding:0 max(5vw,18px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.hz h2{max-width:15ch}
-.track{display:flex;gap:22px;padding:0 max(5vw,18px);width:max-content;will-change:transform}
-.card{width:min(78vw,500px);height:min(54vh,420px);border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:#2c1428;border:1px solid #43203d;text-decoration:none;transition:border-color .2s}
-.card:hover{border-color:var(--bulb)}
-.card h3{font-weight:700;font-size:clamp(22px,2.2vw,30px);margin:6px 0 8px;line-height:1.1;letter-spacing:-.02em}
-.card p{margin:0;color:#d6c3d2;font-size:16px;max-width:36ch}
-.card pre{margin:0;font:13px/1.7 var(--mono);color:#ecdde8;background:var(--night);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.card pre em{color:var(--bulb);font-style:normal}
-.card.hot{background:var(--bulb);color:var(--ink);border-color:var(--bulb)}.card.hot p{color:#3d2f1a}.card.hot .lbl{color:var(--plum)}
-.card svg{width:100%;height:110px}
-.go{font-weight:500;color:var(--bulb)}.card.hot .go{color:var(--plum)}
+.hz .head .cap{font-size:clamp(30px,4.4vw,68px);max-width:12ch}
+.track{display:flex;gap:20px;padding:0 max(5vw,18px);width:max-content;will-change:transform}
+.card{width:min(80vw,440px);height:min(52vh,420px);border-radius:6px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;background:#140D13;border:1px solid #2a1c28;text-decoration:none;transition:border-color .2s,background .2s}
+.card:hover{border-color:var(--gold);background:#1b1119}
+.card h3{font-family:var(--d);font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.2vw,30px);line-height:1;margin:10px 0 14px;letter-spacing:-.01em}
+.card p{margin:0;color:#cdbfca;font-size:16px}
+.card .go{color:var(--gold);font-weight:500}
+.card.hot{background:var(--plum);border-color:var(--plum)}.card.hot p{color:#f3e3ef}.card.hot .lbl,.card.hot .go{color:#fff}
 
-.nums{padding:clamp(64px,10vw,140px) 0}
-.nums h2{margin-bottom:44px;max-width:18ch}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
-.grid div{padding:24px 18px 0 0}
-.grid b{display:block;font-weight:800;font-size:clamp(44px,5.6vw,84px);line-height:1;letter-spacing:-.04em;color:var(--plum);white-space:nowrap}
-.grid span{color:var(--grey);font-size:15px}
-@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+.cta{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.cta .bg{object-position:68% 55%;filter:brightness(.4) saturate(1.2)}
+.cta .in{position:relative;padding:0 18px}
+.cta .cap{font-size:clamp(36px,7.4vw,124px)}
+.cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.cta .btn{font-size:16px;padding:16px 26px}
+footer{border-top:1px solid #2a1c28;padding:28px 0 36px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--grey);font-size:14px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--white)}
 
-.curveS .pin{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:3vw;padding:0 max(5vw,18px);max-width:1340px;margin:0 auto}
-.curveS p{color:#4a3e4b;margin:16px 0 22px;max-width:38ch}
-.fig{position:relative;height:min(64vh,560px)}
-.note{color:var(--grey);font-size:13px;margin-top:14px}
-@media(max-width:820px){.curveS .pin{grid-template-columns:1fr;align-content:center;gap:6px}.fig{height:44vh;order:-1}.curveS p{margin:10px 0 16px;font-size:15px}}
-
-.cta{padding:clamp(80px,13vw,190px) 0;text-align:center;position:relative;overflow:hidden}
-.cta::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;translate:-50% -50%;background:radial-gradient(circle,rgba(255,201,60,.22),transparent 60%);pointer-events:none}
-.cta h2{font-size:clamp(42px,8vw,128px);position:relative}
-.cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px;position:relative}
-.cta .btn{font-size:17px;padding:17px 28px}
-.cta .ghost{background:transparent;border:1px solid rgba(255,255,255,.4)}
-.cta .ghost:hover{background:rgba(255,255,255,.08)}
-footer{border-top:1px solid #43203d;padding:30px 0 40px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#b9a5b5;font-size:14px}
-footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:#fff}
-
-.rev{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
-.rev.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}.hint span{animation:none}html{scroll-behavior:auto}}
+.rev{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -127,72 +124,94 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}fo
   <a class="btn" href="https://techmachaw.com/your-free-media-planning-playbook/">Free playbook</a>
 </header>
 
-<section class="scene hero" id="top" data-scene="hero" style="height:280vh">
+<section class="scene hero" id="top" data-scene="hero" style="height:300vh">
   <div class="pin">
-    <canvas class="fill" id="heroCv"></canvas>
-    <div class="two"><span class="lbl">Thousands of data points.</span><b>One clear plan.</b><b>Free to use.</b></div>
-    <div class="copy">
-      <h1>Marketing maths, <em>made free.</em></h1>
-      <p>Guides and browser tools for media planners, performance marketers and Amazon sellers, from a strategist with eight years inside ad agencies.</p>
+    <img class="bg" id="heroImg" src="img/bulb.jpg" alt="A glass lightbulb with a glowing circuit board inside, lit in plum">
+    <div class="shade"></div>
+    <div class="intro" id="heroIntro">
+      <span class="lbl">Marketing, AI and ecommerce guides</span>
+      <p>Free tools and straight answers for media planners, performance marketers and Amazon sellers.</p>
+      <a class="btn line" href="https://techmachaw.com/tools/">Explore the tools →</a>
     </div>
-    <div class="hint">Scroll<span></span></div>
+    <div class="word" id="word" aria-label="TechMachaw"></div>
+    <div class="flash" id="flash"></div>
+    <div class="mid" id="mid"><h1 class="cap">Marketing maths,<br>made free.</h1></div>
+    <div class="hint" id="hint">Scroll</div>
   </div>
 </section>
 
-<section class="scene fillText night" data-scene="words" style="height:220vh">
-  <div class="pin"><p id="words">Most media budgets are not lost in the creative. They are lost in a spreadsheet nobody checked: a frequency cap set too high, a broken UTM, a fee nobody counted. TechMachaw turns that maths into free tools.</p></div>
+<section class="scene state" data-scene="state" style="height:240vh">
+  <div class="pin">
+    <div class="ghost" id="ghost">Measure everything · Measure everything ·</div>
+    <div class="lines" id="lines">
+      <div class="ln"><span>Most budgets are not lost</span></div>
+      <div class="ln"><span>in the creative.</span></div>
+      <div class="ln"><span>They are lost in a <em>spreadsheet</em></span></div>
+      <div class="ln"><span>nobody checked.</span></div>
+    </div>
+  </div>
 </section>
 
-<section class="scene stackS" data-scene="stack" style="height:320vh">
+<section class="scene split" data-scene="split" style="height:300vh">
   <div class="pin">
-    <div>
+    <div class="txt"><h2 class="cap">Eight years<br>inside ad<br>agencies.</h2><p>Media plans, frequency caps, broken tracking links, fee tables. The work behind every campaign, written down so you can skip the mistakes.</p></div>
+    <div class="slit" id="slit">
+      <img src="img/desk.jpg" alt="A desk at night with a laptop showing charts and a printed media plan">
+      <div class="over" id="over"><span class="lbl">The TechMachaw way</span><h2 class="cap" style="margin-top:10px">Now the playbook is free.</h2></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene tools" data-scene="tools" style="height:420vh">
+  <div class="pin">
+    <img class="bg" id="toolsImg" src="img/slabs.jpg" alt="">
+    <div class="veil"></div>
+    <div class="box">
       <span class="lbl">The free toolkit</span>
-      <h2 style="margin-top:8px">Five tools. No sign-up. No spreadsheet.</h2>
-      <ul class="layers" id="layers"></ul>
+      <h2 class="cap">No sign-up. No spreadsheet.</h2>
+      <div class="tl" id="tl"></div>
+      <div class="dots" id="dots"></div>
     </div>
-    <div class="stage"><div class="stack" id="stack"></div></div>
   </div>
 </section>
 
-<section class="scene hz night" data-scene="hz" style="height:320vh">
+<section class="scene city" data-scene="city" style="height:300vh">
   <div class="pin">
-    <div class="head"><h2>What you will find in the guides.</h2><a class="go" href="https://techmachaw.com/blog/">Read the blog →</a></div>
+    <img class="bg" id="cityImg" src="img/city.jpg" alt="Aerial view of a city at night, streets glowing gold">
+    <div class="veil"></div>
+    <div class="copy" id="cityCopy">
+      <h2 class="cap big">Reach.</h2>
+      <p>New people, not the same people twice. See where your plan stops finding new eyes, before the money is spent.</p>
+      <a class="btn" href="https://techmachaw.com/tools/reach-frequency-calculator/">Open the reach calculator →</a>
+    </div>
+    <div class="nums">
+      <div><b>8+</b><span>years inside ad agencies</span></div>
+      <div><b>10</b><span>free social media tools</span></div>
+      <div><b>3</b><span>free Amazon seller tools</span></div>
+      <div><b>₹0</b><span>to use any of them</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene hz" data-scene="hz" style="height:320vh">
+  <div class="pin">
+    <div class="head"><h2 class="cap">Inside the guides.</h2><a class="btn line" href="https://techmachaw.com/blog/">Read the blog →</a></div>
     <div class="track" id="track"></div>
   </div>
 </section>
 
-<section class="nums"><div class="wrap">
-  <h2 class="rev">Built by someone who has run the plans.</h2>
-  <div class="grid">
-    <div class="rev"><b data-n="8" data-s="+">0</b><span>years inside ad agencies</span></div>
-    <div class="rev"><b data-n="10">0</b><span>free social media tools</span></div>
-    <div class="rev"><b data-n="3">0</b><span>free Amazon seller tools</span></div>
-    <div class="rev"><b data-n="0" data-p="₹">0</b><span>to use any of them</span></div>
-  </div>
-</div></section>
-
-<section class="scene curveS" data-scene="curve" style="height:260vh;background:var(--soft)">
-  <div class="pin">
-    <div>
-      <span class="lbl">Reach and frequency</span>
-      <h2 style="margin-top:8px">Know where the curve bends.</h2>
-      <p>Past a certain frequency, extra budget mostly buys repeat views, not new people. The calculator shows where your plan crosses that line, before the money is spent.</p>
-      <a class="btn" href="https://techmachaw.com/tools/reach-frequency-calculator/">Open the calculator →</a>
-      <div class="note">Curve shown is illustrative.</div>
+<section class="cta">
+  <img class="bg" src="img/bulb.jpg" alt="">
+  <div class="in">
+    <h2 class="cap rev">Plan your next<br>campaign in<br>ten minutes.</h2>
+    <div class="row rev">
+      <a class="btn" href="https://techmachaw.com/your-free-media-planning-playbook/">Get the free media planning playbook →</a>
+      <a class="btn line" href="https://www.instagram.com/techmachaw/">Follow @techmachaw</a>
     </div>
-    <div class="fig"><canvas class="fill" id="curveCv"></canvas></div>
   </div>
 </section>
 
-<section class="cta night"><div class="wrap">
-  <h2 class="rev">Plan your next campaign in ten minutes.</h2>
-  <div class="row rev">
-    <a class="btn" href="https://techmachaw.com/your-free-media-planning-playbook/">Get the free media planning playbook →</a>
-    <a class="btn ghost" href="https://www.instagram.com/techmachaw/">Follow @techmachaw</a>
-  </div>
-</div></section>
-
-<footer class="night"><div class="wrap">
+<footer><div class="wrap">
   <span>© 2026 TechMachaw. Marketing, AI and ecommerce guides.</span>
   <nav><a href="https://techmachaw.com/tools/">Tools</a><a href="https://techmachaw.com/blog/">Blog</a><a href="https://techmachaw.com/about-techmachaw/">About</a><a href="https://techmachaw.com/contact-us/">Contact</a></nav>
 </div></footer>
@@ -202,31 +221,31 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}fo
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const mix=(a,b,t)=>a+(b-a)*t;
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T='https://techmachaw.com';
+const $=id=>document.getElementById(id);
+
+$('word').innerHTML=[...'TECHMACHAW'].map(c=>`<span>${c}</span>`).join('');
+const letters=[...$('word').children];
 
 const TOOLS=[
-  ['Reach & Frequency Calculator','See how many people a budget reaches, and how often.','/tools/reach-frequency-calculator/'],
-  ['UTM Campaign Builder','Clean, consistent tracking links your analytics can read.','/tools/utm-campaign-builder/'],
-  ['Free Ads Dashboard','Meta and Google results on one page.','/free-ads-dashboard/'],
-  ['GEO Readiness Score','Check if AI search engines can find and quote you.','/tools/geo-readiness-score/'],
-  ['Amazon Seller Tools','Fees, size tiers and profit before you list.','/tools/amazon-seller-tools/']];
-document.getElementById('layers').innerHTML=TOOLS.map(t=>`<li><a href="${T}${t[2]}"><b>${t[0]}</b><small>${t[1]}</small><i>→</i></a></li>`).join('');
-document.getElementById('stack').innerHTML=TOOLS.map(t=>`<div class="pl">${t[0]}</div>`).join('');
+  ['Reach & frequency calculator','How many people a budget reaches, and how often they see you.','/tools/reach-frequency-calculator/'],
+  ['UTM campaign builder','Clean tracking links your analytics can actually read.','/tools/utm-campaign-builder/'],
+  ['Free ads dashboard','Meta and Google results, side by side, on one page.','/free-ads-dashboard/'],
+  ['GEO readiness score','Check whether AI search engines can find and quote you.','/tools/geo-readiness-score/'],
+  ['Amazon seller tools','Fees, size tiers and the profit left after both.','/tools/amazon-seller-tools/']];
+$('tl').innerHTML=TOOLS.map(t=>`<a href="${T}${t[2]}"><b>${t[0]}</b><small>${t[1]}</small><i>Open the tool →</i></a>`).join('');
+$('dots').innerHTML=TOOLS.map(()=>'<i></i>').join('');
+const tl=[...document.querySelectorAll('#tl a')],dots=[...document.querySelectorAll('#dots i')];
 
-const curveSvg=`<svg viewBox="0 0 300 110" preserveAspectRatio="none"><path d="M0 108 C60 40 120 18 300 10" fill="none" stroke="#FFC93C" stroke-width="3"/><path d="M0 108 C60 40 120 18 300 10 L300 110 L0 110Z" fill="rgba(255,201,60,.12)"/></svg>`;
 const CARDS=[
-  ['Media planning','Reach curves, frequency caps and plans a finance team will sign off.',curveSvg,'/blog/',''],
-  ['Performance marketing','Tracking that holds up, so every rupee lands in the right report.','<pre>?utm_source=<em>instagram</em>\n&amp;utm_medium=<em>paid_social</em>\n&amp;utm_campaign=<em>diwali_sale</em></pre>','/tools/utm-campaign-builder/',''],
-  ['Amazon and ecommerce','Referral fees, FBA size tiers and the profit left after both.','<div class="go">See the 2026 fee tables →</div>','/tools/amazon-fba-fee-tables/','hot'],
-  ['AI tools for marketers','Only the ones that save an hour this week, like the free reel maker.','<div class="go">Try the free reel maker →</div>','/tools/free-reel-maker/',''],
-  ['What just changed','Platform updates explained the week they land, with what to do next.','<div class="go">Latest posts →</div>','/blog/','']];
-document.getElementById('track').innerHTML=CARDS.map(c=>`<a class="card ${c[4]}" href="${T}${c[3]}"><div><span class="lbl">Guides</span><h3>${c[0]}</h3><p>${c[1]}</p></div>${c[2]}</a>`).join('');
-
-const wEl=document.getElementById('words');
-const hot=new Set(['spreadsheet','free','tools.']);
-wEl.innerHTML=wEl.textContent.split(' ').map(w=>`<span${hot.has(w.replace(/[,:]/g,''))?' class="c"':''}>${w}</span>`).join(' ');
-const wordSpans=[...wEl.children];
+  ['Media planning','Reach curves, frequency caps and plans a finance team will sign off.','/blog/',''],
+  ['Performance marketing','Tracking that holds up, so every rupee lands in the right report.','/tools/utm-campaign-builder/',''],
+  ['Amazon and ecommerce','Referral fees, FBA size tiers and the 2026 fee tables.','/tools/amazon-fba-fee-tables/','hot'],
+  ['AI tools for marketers','Only the ones that save an hour this week, like the free reel maker.','/tools/free-reel-maker/',''],
+  ['What just changed','Platform updates explained the week they land, with what to do next.','/blog/','']];
+$('track').innerHTML=CARDS.map(c=>`<a class="card ${c[3]}" href="${T}${c[2]}"><div><span class="lbl">Guide</span><h3>${c[0]}</h3><p>${c[1]}</p></div><span class="go">Read →</span></a>`).join('');
 
 const scenes={};
 document.querySelectorAll('[data-scene]').forEach(el=>scenes[el.dataset.scene]={el,p:0,t:0,vis:false});
@@ -234,84 +253,36 @@ function measure(){const vh=innerHeight;
   for(const k in scenes){const s=scenes[k],r=s.el.getBoundingClientRect(),tot=s.el.offsetHeight-vh;
     s.t=clamp(-r.top/Math.max(1,tot));s.vis=r.bottom>-50&&r.top<vh+50;if(reduce)s.p=s.t;}}
 
-function setup(cv){const c=cv.getContext('2d');const o={cv,c,W:0,H:0};
-  const fit=()=>{const d=Math.min(2,devicePixelRatio||1);o.W=cv.clientWidth;o.H=cv.clientHeight;cv.width=o.W*d;cv.height=o.H*d;c.setTransform(d,0,0,d,0,0)};
-  const ro=new ResizeObserver(fit);ro.observe(cv);fit();return o}
-const hero=setup(document.getElementById('heroCv')),curve=setup(document.getElementById('curveCv'));
+const heroImg=$('heroImg'),intro=$('heroIntro'),flash=$('flash'),mid=$('mid'),hint=$('hint');
+const ghost=$('ghost'),lines=[...document.querySelectorAll('#lines .ln span')];
+const slit=$('slit'),slitImg=slit.querySelector('img'),over=$('over');
+const toolsImg=$('toolsImg'),cityImg=$('cityImg'),cityCopy=$('cityCopy'),track=$('track');
 
-/* bulb shape, in units of the bulb radius: glass, neck, base bands, rays, inner circuit */
-const segs=[],P=[];
-const arc=(cx,cy,r,a0,a1,w)=>segs.push({k:'a',cx,cy,r,a0,a1,w});
-const line=(x0,y0,x1,y1,w)=>segs.push({k:'l',x0,y0,x1,y1,w});
-arc(0,-.35,1,Math.PI*.68,Math.PI*2.32,1);
-line(-.53,.5,-.4,1.05,1);line(.53,.5,.4,1.05,1);
-for(const y of [1.12,1.26,1.4])line(-.4,y,.4,y,1);
-line(-.22,1.55,.22,1.55,1);
-for(let i=0;i<5;i++){const a=-Math.PI/2+(i-2)*.55;line(Math.cos(a)*1.25,-.35+Math.sin(a)*1.25,Math.cos(a)*1.55,-.35+Math.sin(a)*1.55,1)}
-for(const [x,top] of [[-.3,-.35],[0,-.7],[.3,-.2]]){line(x,1.02,x,top+.12,2);arc(x,top,.12,0,Math.PI*2,2)}
-const len=s=>s.k==='l'?Math.hypot(s.x1-s.x0,s.y1-s.y0):s.r*(s.a1-s.a0);
-const total=segs.reduce((a,s)=>a+len(s),0),N=1500;
-segs.forEach(s=>{const n=Math.round(len(s)/total*N);for(let j=0;j<n;j++){const t=(j+Math.random()*.6)/n;
-  const p=s.k==='l'?[mix(s.x0,s.x1,t),mix(s.y0,s.y1,t)]:[s.cx+Math.cos(mix(s.a0,s.a1,t))*s.r,s.cy+Math.sin(mix(s.a0,s.a1,t))*s.r];
-  P.push({x:p[0],y:p[1],w:s.w,sx:(Math.random()*2-1)*2.6,sy:(Math.random()*2-1)*1.7,ph:Math.random()*6.28,hot:Math.random()<.08})}});
-
-function drawHero(p,time){
-  const {c,W,H}=hero;c.clearRect(0,0,W,H);
-  const mob=W<700,m=ease(clamp((p-.05)*1.7)),S=Math.min(W,H)*(mob?.2:.24),cx=W*(mob?.5:.68),cy=H*(mob?mix(.36,.6,m):.48);
-  if(m>.7){const g=c.createRadialGradient(cx,cy-S*.35,0,cx,cy-S*.35,S*2.2),a=(m-.7)/.3*.55;
-    g.addColorStop(0,`rgba(255,201,60,${a})`);g.addColorStop(1,'rgba(255,201,60,0)');c.fillStyle=g;c.fillRect(0,0,W,H);}
-  const spread=Math.max(W,H)/S*.55;
-  for(const q of P){const dx=Math.sin(time*.0004+q.ph)*.06,dy=Math.cos(time*.00035+q.ph)*.06;
-    const x=cx+mix(q.sx*spread*.75+dx*6,q.x,m)*S,y=cy+mix(q.sy*spread*.6+dy*6,q.y,m)*S;
-    let col;if(q.w===2&&m>.6)col=`rgba(214,150,0,${.4+m*.6})`;else if(q.hot)col=`rgba(139,60,127,${.5+m*.5})`;else col=`rgba(${Math.round(mix(26,139,m))},${Math.round(mix(15,60,m))},${Math.round(mix(25,127,m))},${mix(.28,.9,m)})`;
-    const sz=mix(q.hot?2.6:1.8,2.4,m);c.fillStyle=col;c.fillRect(x-sz/2,y-sz/2,sz,sz);}
-}
-
-const R=f=>88*(1-Math.exp(-.42*f));
-function drawCurve(p){
-  const {c,W,H}=curve;c.clearRect(0,0,W,H);
-  const L=W<500?36:54,Rm=16,Tm=20,B=W<500?34:46,w=W-L-Rm,h=H-Tm-B,X=f=>L+f/10*w,Y=r=>Tm+h-r/100*h;
-  c.font='300 12px Lexend, sans-serif';c.fillStyle='#6E6170';c.strokeStyle='rgba(26,15,25,.12)';c.lineWidth=1;
-  for(let r=0;r<=100;r+=25){c.beginPath();c.moveTo(L,Y(r));c.lineTo(L+w,Y(r));c.stroke();c.textAlign='right';c.fillText(r+'%',L-8,Y(r)+4)}
-  c.textAlign='center';for(let f=0;f<=10;f+=2)c.fillText(f,X(f),Tm+h+18);
-  c.fillText('Average frequency',L+w/2,H-4);
-  c.fillStyle='rgba(255,201,60,.35)';c.fillRect(X(2),Tm,X(4)-X(2),h);
-  c.fillStyle='#8a6400';c.font='500 12px Lexend, sans-serif';c.fillText('Sweet spot',(X(2)+X(4))/2,Tm+16);
-  const fEnd=10*ease(clamp(p*1.25));
-  c.lineWidth=3.5;c.lineCap='round';
-  for(const [a,b,col] of [[0,Math.min(fEnd,4.5),'#8B3C7F'],[4.5,fEnd,'#BBAAB8']]){if(b<=a)continue;c.strokeStyle=col;c.beginPath();
-    for(let f=a;f<=b+.001;f+=.05){const x=X(f),y=Y(R(f));f===a?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();}
-  if(fEnd>4.6){c.fillStyle='#6E6170';c.font='300 12px Lexend, sans-serif';c.textAlign='right';c.fillText('Mostly repeat views',X(9.6),Y(R(9.6))+24)}
-  const x=X(fEnd),y=Y(R(fEnd)),over=fEnd>4.5;
-  c.fillStyle=over?'#6E6170':'#8B3C7F';c.beginPath();c.arc(x,y,7,0,7);c.fill();
-  const txt=`Freq ${fEnd.toFixed(1)}  ·  Reach ${Math.round(R(fEnd))}%`;c.font='500 13px Lexend, sans-serif';
-  const tw=c.measureText(txt).width+20,bx=clamp(x-tw/2,L,L+w-tw),by=Math.max(Tm+26,y-46);
-  c.fillStyle='#1A0F19';c.beginPath();c.roundRect(bx,by,tw,28,8);c.fill();c.fillStyle='#fff';c.textAlign='left';c.fillText(txt,bx+10,by+18);
-}
-
-const heroCopy=document.querySelector('.hero .copy'),heroTwo=document.querySelector('.hero .two'),hint=document.querySelector('.hint');
-const plates=[...document.querySelectorAll('.pl')],lis=[...document.querySelectorAll('#layers li')],stack=document.getElementById('stack'),track=document.getElementById('track');
-function frame(time){
-  measure();for(const k in scenes){const s=scenes[k];if(!reduce)s.p+=(s.t-s.p)*.12;}
-  const h=scenes.hero,w=scenes.words,st=scenes.stack,hz=scenes.hz,cv=scenes.curve;
-  if(h.vis){drawHero(h.p,reduce?0:time);
-    heroCopy.style.cssText=`opacity:${1-clamp(h.p*2.4)};transform:translateY(${-h.p*120}px)`;
-    const k=clamp((h.p-.5)*3);heroTwo.style.cssText=`opacity:${k};transform:translateY(${(1-k)*40}px)`;hint.style.opacity=1-clamp(h.p*6);}
-  if(w.vis){const n=Math.round(clamp(w.p*1.15)*wordSpans.length);wordSpans.forEach((s,i)=>s.classList.toggle('on',i<n));}
-  if(st.vis){const p=ease(clamp(st.p*1.25)),gap=Math.min(innerWidth,innerHeight)*(innerWidth<820?.065:.095);
-    stack.style.transform=`rotateX(${mix(62,55,p)}deg) rotateZ(${mix(-45,-30,p)}deg)`;
-    plates.forEach((pl,i)=>pl.style.transform=`translateZ(${i*gap*p+i*4}px)`);
-    const act=Math.min(TOOLS.length-1,Math.floor(clamp(st.p*1.25)*TOOLS.length*.999));lis.forEach((l,i)=>l.classList.toggle('on',i<=act));}
-  if(hz.vis){const max=Math.max(0,track.scrollWidth-innerWidth);track.style.transform=`translateX(${-max*ease(clamp(hz.p*1.1))}px)`;}
-  if(cv.vis)drawCurve(cv.p);
+function frame(){
+  measure();for(const k in scenes){const s=scenes[k];if(!reduce)s.p+=(s.t-s.p)*.1;}
+  const {hero:h,state:st,split:sp,tools:to,city:ci,hz}=scenes;
+  if(h.vis){const p=h.p,z=ease(seg(p,0,.85)),sp2=seg(p,.05,.6);
+    heroImg.style.transform=`scale(${mix(1,2.6,z)})`;
+    intro.style.cssText=`opacity:${1-seg(p,0,.18)};transform:translateY(${-p*160}px)`;
+    hint.style.opacity=1-seg(p,0,.1);
+    letters.forEach((l,i)=>{const d=(i-4.5)/4.5;l.style.transform=`translate(${d*sp2*60}vw,${-sp2*20}vh)`;l.style.opacity=1-seg(p,.2,.55)});
+    flash.style.opacity=seg(p,.6,.85);mid.style.opacity=seg(p,.78,.95);}
+  if(st.vis){const p=st.p;ghost.style.transform=`translateX(${mix(5,-55,p)}%)`;
+    lines.forEach((l,i)=>{const k=ease(seg(p,.08+i*.12,.3+i*.12));l.style.transform=`translateY(${(1-k)*110}%)`});}
+  if(sp.vis){const p=ease(seg(sp.p,.1,.8)),m=innerWidth<800;
+    const t=mix(m?34:18,0,p),s=mix(m?40:46,0,p),b=mix(m?34:18,0,p);
+    slit.style.clipPath=`inset(${t}% ${s}% ${b}% ${s}% round ${mix(4,0,p)}px)`;
+    slitImg.style.transform=`scale(${mix(1.25,1,p)})`;
+    const o=seg(sp.p,.75,.95);over.style.cssText=`opacity:${o};transform:translateY(${(1-o)*40}px)`;}
+  if(to.vis){const p=to.p;toolsImg.style.transform=`translateX(${innerWidth>800?16:0}%) scale(${mix(1.25,1.02,ease(p))}) translateY(${mix(3,-3,p)}%)`;
+    const a=Math.min(TOOLS.length-1,Math.floor(seg(p,.05,.95)*TOOLS.length));tl.forEach((x,i)=>x.classList.toggle('on',i===a));dots.forEach((x,i)=>x.classList.toggle('on',i<=a));}
+  if(ci.vis){const p=ci.p,k=ease(seg(p,0,.8));cityImg.style.transform=`scale(${mix(2.8,1,k)}) rotate(${mix(8,0,k)}deg)`;cityCopy.style.opacity=seg(p,.15,.4);}
+  if(hz.vis){const max=Math.max(0,track.scrollWidth-innerWidth);track.style.transform=`translateX(${-max*ease(seg(hz.p,.05,.95))}px)`;}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
-  const b=e.target.querySelector('[data-n]');if(b){const n=+b.dataset.n,s=b.dataset.s||'',pre=b.dataset.p||'',t0=performance.now();
-    const tick=t=>{const k=reduce?1:clamp((t-t0)/1200);b.textContent=pre+Math.round(n*ease(k))+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);}
-  io.unobserve(e.target)}),{threshold:.3});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});
 document.querySelectorAll('.rev').forEach(el=>io.observe(el));
 }
 </script>
