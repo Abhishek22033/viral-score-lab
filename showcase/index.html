@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quillon — AI inference cloud</title>
+<meta name="claude:search" content="A cinematic, scroll-driven landing page for a fictional AI inference startup. Scrolling morphs a sphere of points into a silicon wafer, pulls apart a 3D stack of platform layers, slides feature panels sideways and spins a dotted globe with network arcs. It resembles an award-gallery style agency showcase site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,800;62..125,900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: confident, engineered, quiet — a launch film you scroll through.
+   IDEA: a silicon wafer being made — points become a die, the die splits into layers, layers reach the world.
+   PICTURE: one canvas or 3D object per pinned scene, filling the screen, moved only by the scroll.
+   COLOUR and TYPE: paper white, carbon black, one cobalt; Archivo at wide width for display, Archivo body.
+   LAYOUT: full-bleed pinned scenes alternating light and dark, content capped at 1240px. */
+:root{--paper:#F5F5F2;--carbon:#0B0C10;--cobalt:#2E4BFF;--grey:#8A8D98;--line:rgba(11,12,16,.12);
+  --disp:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--carbon);font:17px/1.55 var(--disp);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,.big{font-family:var(--disp);font-stretch:125%;font-weight:900;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+.dark{background:var(--carbon);color:var(--paper)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);mix-blend-mode:difference;color:#fff}
+.logo{font-stretch:125%;font-weight:900;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;background:#fff;display:inline-block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.nav nav{display:flex;gap:22px;font-size:15px}.nav nav a{text-decoration:none;opacity:.85}
+.nav .btn{border:1px solid #fff;border-radius:99px;padding:9px 16px;text-decoration:none;font-size:14px;font-weight:500}
+@media(max-width:760px){.nav nav{display:none}}
+
+/* pinned scene scaffold */
+.scene{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.fill{position:absolute;inset:0;width:100%;height:100%}
+
+/* hero */
+.hero .copy{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:12vh;max-width:900px}
+.hero h1{font-size:clamp(44px,8.4vw,132px)}
+.hero p{font-size:clamp(17px,1.6vw,21px);max-width:34ch;margin:18px 0 0;color:#3b3e48}
+.hero .two{position:absolute;right:max(5vw,18px);top:18vh;max-width:380px;text-align:right;opacity:0}
+.hero .two b{display:block;font-stretch:125%;font-weight:900;font-size:clamp(30px,4vw,54px);line-height:1}
+.hint{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--grey)}
+.hint span{width:1px;height:36px;background:currentColor;animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{scale:1 0}50%{scale:1 1}100%{scale:1 0;transform-origin:bottom}}
+@media(max-width:600px){.hero .two{left:18px;right:18px;top:14vh;text-align:left}.hero .copy{bottom:14vh}}
+
+/* word fill */
+.fillText .pin{display:grid;place-items:center}
+.fillText p{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:clamp(28px,4.6vw,68px);line-height:1.1;max-width:1100px;margin:0;padding:0 max(5vw,18px);letter-spacing:-.015em}
+.fillText p span{opacity:.14;transition:opacity .25s}
+.fillText p span.on{opacity:1}
+.fillText p span.c{color:#7d8dff}
+
+/* exploded stack */
+.stackS .pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:4vw;padding:0 max(5vw,18px);max-width:1340px;margin:0 auto}
+.layers{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
+.layers li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);opacity:.35;transition:opacity .3s}
+.layers li.on{opacity:1}.layers li.on .mono{color:var(--cobalt)}
+.layers li div{font-size:15px;color:#3b3e48}
+.stackS h2{font-size:clamp(32px,4.2vw,58px)}
+.stage{height:min(78vh,720px);perspective:1600px;display:grid;place-items:center}
+.stack{position:relative;width:min(46vmin,380px);aspect-ratio:1;transform-style:preserve-3d}
+.pl{position:absolute;inset:0;border-radius:14px;transform-style:preserve-3d;display:flex;align-items:flex-end;padding:16px;font:500 12px var(--mono);
+  box-shadow:0 30px 60px -20px rgba(11,12,16,.35);border:1px solid rgba(255,255,255,.14)}
+.pl:nth-child(1){background:var(--cobalt);color:#fff;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 22px)}
+.pl:nth-child(2){background:#16181f;color:#cfd3e0;background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.4px);background-size:14px 14px}
+.pl:nth-child(3){background:#24262f;color:#e3e5ee;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 2px,transparent 2px 12px)}
+.pl:nth-child(4){background:#d9dbe3;color:var(--carbon);background-image:linear-gradient(90deg,transparent 48%,rgba(11,12,16,.15) 48% 52%,transparent 52%),linear-gradient(transparent 48%,rgba(11,12,16,.15) 48% 52%,transparent 52%)}
+.pl:nth-child(5){background:#fff;color:var(--carbon)}
+.pl:nth-child(5)::before{content:"";position:absolute;inset:28%;border:2px solid var(--carbon);border-radius:8px;background:repeating-linear-gradient(0deg,transparent 0 10px,rgba(46,75,255,.5) 10px 12px)}
+@media(max-width:800px){.stackS .pin{grid-template-columns:1fr;align-content:center;gap:0}.stage{height:44vh;order:-1}.layers li{padding:9px 0}.layers li div{display:none}.layers li{grid-template-columns:1fr}.stackS h2{font-size:30px}.layers{margin-top:14px}}
+
+/* horizontal */
+.hz .pin{display:flex;flex-direction:column;justify-content:center;gap:4vh}
+.hz .head{padding:0 max(5vw,18px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hz h2{font-size:clamp(32px,4.2vw,58px);max-width:14ch}
+.track{display:flex;gap:24px;padding:0 max(5vw,18px);width:max-content;will-change:transform}
+.card{width:min(78vw,520px);height:min(52vh,420px);border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:#15171e;border:1px solid #262833}
+.card h3{font-stretch:112%;font-weight:800;font-size:clamp(22px,2.2vw,30px);margin:0 0 8px;line-height:1.1}
+.card p{margin:0;color:#a9adba;font-size:16px;max-width:38ch}
+.card pre{margin:0;font:13px/1.7 var(--mono);color:#cfd3e0;background:#0B0C10;border-radius:12px;padding:16px;overflow-x:auto}
+.card pre em{color:#7d8dff;font-style:normal}
+.card.blue{background:var(--cobalt);border-color:var(--cobalt)}.card.blue p{color:#dfe4ff}
+.bars{display:flex;align-items:end;gap:6px;height:120px}.bars i{flex:1;background:#7d8dff;border-radius:3px 3px 0 0}
+.price{font-stretch:125%;font-weight:900;font-size:clamp(48px,6vw,84px);line-height:1}
+.price small{font-size:16px;font-weight:500;font-stretch:100%;opacity:.8}
+
+/* numbers */
+.nums{padding:clamp(64px,10vw,140px) 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.grid div{padding:26px 20px 0 0}
+.grid b{display:block;font-stretch:125%;font-weight:900;font-size:clamp(38px,5vw,76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.grid span{color:#4d515c;font-size:15px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+.nums h2{font-size:clamp(32px,4.2vw,58px);margin-bottom:48px;max-width:18ch}
+
+/* globe */
+.globeS .copy{position:absolute;left:max(5vw,18px);top:16vh;max-width:460px;z-index:2}
+.globeS h2{font-size:clamp(32px,4.2vw,58px)}
+.globeS p{color:#a9adba;margin:16px 0 0;max-width:36ch}
+.regions{position:absolute;right:max(5vw,18px);bottom:10vh;z-index:2;display:grid;gap:8px;text-align:right}
+.regions div{opacity:.3;transition:opacity .3s}.regions div.on{opacity:1}
+.regions div.on::after{content:" ●";color:#7d8dff}
+@media(max-width:700px){.globeS .copy{top:12vh}.regions{bottom:5vh;left:18px;right:auto;text-align:left;grid-template-columns:1fr 1fr}}
+
+/* cta + footer */
+.cta{padding:clamp(80px,14vw,200px) 0;text-align:center}
+.cta h2{font-size:clamp(44px,9vw,150px)}
+.cta .go{display:inline-flex;align-items:center;gap:12px;margin-top:40px;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:500;padding:18px 30px;border-radius:99px;font-size:18px;transition:transform .2s}
+.cta .go:hover{transform:translateY(-3px)}
+.cta .go:focus-visible,.nav .btn:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+footer{border-top:1px solid #262833;padding:28px 0 36px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8a8d98;font-size:14px}
+
+.rev{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}.hint span{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top"><i></i>quillon</a>
+  <nav><a href="#platform">Platform</a><a href="#features">Product</a><a href="#network">Network</a><a href="#start">Pricing</a></nav>
+  <a class="btn" href="#start">Get API key</a>
+</header>
+
+<section class="scene hero" id="top" data-scene="hero" style="height:280vh">
+  <div class="pin">
+    <canvas class="fill" id="heroCv"></canvas>
+    <div class="two"><span class="mono">Live fleet</span><b>1,600 GPUs.</b><b>One API.</b></div>
+    <div class="copy">
+      <h1>Inference at the speed of thought.</h1>
+      <p>Run any open model on dedicated silicon, answered in under 40 milliseconds, from a region next to your users.</p>
+    </div>
+    <div class="hint mono">Scroll<span></span></div>
+  </div>
+</section>
+
+<section class="scene fillText dark" data-scene="words" style="height:220vh">
+  <div class="pin"><p id="words">Most AI products feel slow because the model is waiting in a queue, in a data centre on another continent. We built a cloud where the queue is gone and the GPU is down the road.</p></div>
+</section>
+
+<section class="scene stackS" id="platform" data-scene="stack" style="height:320vh">
+  <div class="pin">
+    <div>
+      <span class="mono">The platform</span>
+      <h2 style="margin-top:10px">Five layers. You only touch the top one.</h2>
+      <ul class="layers" id="layers"></ul>
+    </div>
+    <div class="stage"><div class="stack" id="stack"></div></div>
+  </div>
+</section>
+
+<section class="scene hz dark" id="features" data-scene="hz" style="height:320vh">
+  <div class="pin">
+    <div class="head"><h2>Built for teams who ship weekly.</h2><span class="mono" style="color:#8a8d98">Scroll to slide</span></div>
+    <div class="track" id="track">
+      <article class="card"><div><h3>Deploy with one command</h3><p>Point at a model on the hub or your own weights. We pick the chip, warm it and hand back an endpoint.</p></div>
+<pre><em>$</em> quillon deploy llama-4-scout \
+    --region del-1 --min 0 --max 40
+<em>✓</em> live at api.quillon.dev/v1/scout
+<em>✓</em> cold start 1.8 s · p95 37 ms</pre></article>
+      <article class="card"><div><h3>Scale to zero, then to thousands</h3><p>Traffic at 2 a.m. costs nothing. A launch-day spike gets fresh GPUs in seconds, not a ticket to sales.</p></div><div class="bars" id="bars"></div></article>
+      <article class="card blue"><div><h3>Pay per token, not per hour</h3><p>No idle GPUs on your bill. One rate card, in rupees or dollars.</p></div><div class="price">₹14<small> / million tokens</small></div></article>
+      <article class="card"><div><h3>Your data stays in India</h3><p>Pin a model to del-1 or bom-1 and nothing leaves the country. Built for DPDP-conscious teams in finance and health.</p></div><div class="mono" style="color:#7d8dff">region: del-1 · residency: IN · logs: off</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="nums"><div class="wrap">
+  <h2 class="rev">The numbers our customers actually feel.</h2>
+  <div class="grid">
+    <div class="rev"><b data-n="37" data-s=" ms">0</b><span>p95 latency, Delhi to del-1</span></div>
+    <div class="rev"><b data-n="4.2" data-d="1" data-s="B">0</b><span>tokens served a day</span></div>
+    <div class="rev"><b data-n="99.99" data-d="2" data-s="%">0</b><span>uptime, last 12 months</span></div>
+    <div class="rev"><b data-n="62" data-s="%">0</b><span>lower bill than hourly GPUs</span></div>
+  </div>
+</div></section>
+
+<section class="scene globeS dark" id="network" data-scene="globe" style="height:280vh">
+  <div class="pin">
+    <canvas class="fill" id="globeCv"></canvas>
+    <div class="copy"><span class="mono" style="color:#8a8d98">The network</span><h2 style="margin-top:10px">Born in Delhi. Running everywhere.</h2><p>Six regions, one private backbone. Requests land on the closest GPU that has your model warm.</p></div>
+    <div class="regions mono" id="regions"></div>
+  </div>
+</section>
+
+<section class="cta dark" id="start"><div class="wrap">
+  <h2 class="rev">Your first million tokens are on us.</h2>
+  <a class="go rev" href="#top">Get an API key <span aria-hidden="true">→</span></a>
+</div></section>
+
+<footer class="dark"><div class="wrap">
+  <span>Concept site for a fictional company, built as a portfolio demo. Every name and number on it is a sample.</span>
+  <span>© 2026 Quillon</span>
+</div></footer>
+
+<script>
+{
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const mix=(a,b,t)=>a+(b-a)*t;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* content */
+const LAYERS=[
+  ['Silicon','H200 and MI325 GPUs we own, in our own racks.'],
+  ['Fabric','400 Gb/s links so a big model can span many chips.'],
+  ['Runtime','Kernels tuned per model; batching that never waits.'],
+  ['Router','Sends each request to the nearest warm replica.'],
+  ['Your app','One OpenAI-compatible endpoint. That is all you see.']];
+document.getElementById('layers').innerHTML=LAYERS.map(l=>`<li><span class="mono">${l[0]}</span><div>${l[1]}</div></li>`).join('');
+document.getElementById('stack').innerHTML=LAYERS.map(l=>`<div class="pl">${l[0].toLowerCase()}</div>`).join('');
+const REG=[['Delhi','del-1',28.6,77.2],['Mumbai','bom-1',19.1,72.9],['Singapore','sin-1',1.35,103.8],['Frankfurt','fra-1',50.1,8.7],['Virginia','iad-1',38.9,-77.4],['Tokyo','nrt-1',35.7,139.7]];
+document.getElementById('regions').innerHTML=REG.map(r=>`<div>${r[0]} · ${r[1]}</div>`).join('');
+document.getElementById('bars').innerHTML=[2,1,0,0,1,4,9,14,11,16,22,30,24,18,12,8].map(v=>`<i style="height:${6+v*3}%"></i>`).join('');
+const wEl=document.getElementById('words');
+const accentWords=new Set(['queue','gone','road.']);
+wEl.innerHTML=wEl.textContent.split(' ').map(w=>`<span${accentWords.has(w.replace(/[,]/g,''))?' class="c"':''}>${w}</span>`).join(' ');
+const wordSpans=[...wEl.children];
+
+/* scene progress, smoothed */
+const scenes={};
+document.querySelectorAll('[data-scene]').forEach(el=>scenes[el.dataset.scene]={el,p:0,t:0,vis:false});
+function measure(){
+  const vh=innerHeight;
+  for(const k in scenes){const s=scenes[k],r=s.el.getBoundingClientRect(),tot=s.el.offsetHeight-vh;
+    s.t=clamp(-r.top/Math.max(1,tot));s.vis=r.bottom>-50&&r.top<vh+50;if(reduce)s.p=s.t;}
+}
+
+/* canvases */
+function setup(cv){const c=cv.getContext('2d');const o={cv,c,W:0,H:0,dpr:1};
+  const fit=()=>{o.dpr=Math.min(2,devicePixelRatio||1);o.W=cv.clientWidth;o.H=cv.clientHeight;cv.width=o.W*o.dpr;cv.height=o.H*o.dpr;c.setTransform(o.dpr,0,0,o.dpr,0,0)};
+  const ro=new ResizeObserver(fit);ro.observe(cv);fit();return o}
+const hero=setup(document.getElementById('heroCv'));
+const globe=setup(document.getElementById('globeCv'));
+
+const N=1600,GA=Math.PI*(3-Math.sqrt(5)),sph=[],disk=[];
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*GA;sph.push([Math.cos(a)*r,y,Math.sin(a)*r]);
+  const rr=Math.sqrt((i+.5)/N)*1.35;disk.push([Math.cos(a)*rr,0,Math.sin(a)*rr]);}
+
+function drawHero(p,time){
+  const {c,W,H}=hero;c.clearRect(0,0,W,H);
+  const m=ease(clamp(p*1.6)),rotY=time*.00012+p*2.4,tilt=mix(.25,.62,m);
+  const F=Math.min(W,H)*(W<600?1.05:.95)*mix(1,1.02,m),cx=W*(W<600?.5:mix(.62,.48,m)),cy=H*mix(.42,W<600?.52:.56,m);
+  const cy0=Math.cos(rotY),sy0=Math.sin(rotY),cx0=Math.cos(tilt),sx0=Math.sin(tilt);
+  for(let i=0;i<N;i++){
+    const a=sph[i],b=disk[i];let x=mix(a[0],b[0],m),y=mix(a[1],b[1],m),z=mix(a[2],b[2],m);
+    let x1=x*cy0-z*sy0,z1=x*sy0+z*cy0;let y1=y*cx0-z1*sx0,z2=y*sx0+z1*cx0;
+    const d=z2+3.4,s=F/d,X=cx+x1*s,Y=cy+y1*s,depth=clamp((3.4-z2)/2.8*.9);
+    const hot=i%37===0;c.fillStyle=hot?`rgba(46,75,255,${.5+depth*.5})`:`rgba(11,12,16,${.12+depth*.6})`;
+    const sz=(hot?2.6:1.7)*(3.4/d);c.fillRect(X-sz/2,Y-sz/2,sz,sz);}
+}
+
+const gdots=[];for(let lat=-84;lat<=84;lat+=4){const n=Math.max(6,Math.round(90*Math.cos(lat*Math.PI/180)));for(let j=0;j<n;j++)gdots.push([lat,j/n*360-180]);}
+const toV=(lat,lon)=>{const a=lat*Math.PI/180,b=lon*Math.PI/180;return[Math.cos(a)*Math.sin(b),Math.sin(a),Math.cos(a)*Math.cos(b)]};
+function drawGlobe(p,time){
+  const {c,W,H}=globe;c.clearRect(0,0,W,H);
+  const rot=(-77.2+(p-.5)*80)*Math.PI/180+time*.00004,tilt=.42,R=Math.min(W,H)*mix(.62,.36,ease(p)),cx=W*(W<700?.5:.6),cy=H*(W<700?.6:.55);
+  const cr=Math.cos(rot),sr=Math.sin(rot),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const proj=v=>{const x=v[0]*cr-v[2]*sr,z=v[0]*sr+v[2]*cr;const y=v[1]*ct-z*st,z2=v[1]*st+z*ct;return[cx+x*R,cy-y*R,z2]};
+  const g=c.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R*1.05);g.addColorStop(0,'rgba(46,75,255,.18)');g.addColorStop(1,'rgba(46,75,255,0)');
+  c.fillStyle=g;c.beginPath();c.arc(cx,cy,R*1.05,0,7);c.fill();
+  for(const d of gdots){const q=proj(toV(d[0],d[1]));if(q[2]<0)continue;c.fillStyle=`rgba(245,245,242,${.08+q[2]*.4})`;c.fillRect(q[0]-.9,q[1]-.9,1.8,1.8);}
+  const home=toV(REG[0][2],REG[0][3]),shown=Math.floor(clamp(p*1.4)*REG.length);
+  REG.forEach((r,i)=>{if(i===0)return;const k=clamp(p*1.4*(REG.length-1)-(i-1));if(k<=0)return;
+    const b=toV(r[2],r[3]),dot=home[0]*b[0]+home[1]*b[1]+home[2]*b[2],om=Math.acos(clamp(dot,-1,1)),so=Math.sin(om);
+    c.strokeStyle='rgba(125,141,255,.9)';c.lineWidth=1.6;c.beginPath();let first=true;
+    for(let t=0;t<=k;t+=.02){const A=Math.sin((1-t)*om)/so,B=Math.sin(t*om)/so,h=1+.22*Math.sin(Math.PI*t);
+      const v=[(A*home[0]+B*b[0])*h,(A*home[1]+B*b[1])*h,(A*home[2]+B*b[2])*h],q=proj(v);
+      if(q[2]<-.15){first=true;continue}first?c.moveTo(q[0],q[1]):c.lineTo(q[0],q[1]);first=false;}
+    c.stroke();});
+  REG.forEach((r,i)=>{const q=proj(toV(r[2],r[3]));if(q[2]<0)return;const on=i<=shown;
+    c.fillStyle=i===0?'#fff':on?'#7d8dff':'rgba(245,245,242,.4)';c.beginPath();c.arc(q[0],q[1],i===0?5:3.5,0,7);c.fill();
+    if(i===0){c.strokeStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(q[0],q[1],10+6*Math.sin(time*.004),0,7);c.stroke();}});
+  document.querySelectorAll('#regions div').forEach((d,i)=>d.classList.toggle('on',i<=shown));
+}
+
+/* per-frame scene updates */
+const heroCopy=document.querySelector('.hero .copy'),heroTwo=document.querySelector('.hero .two'),hint=document.querySelector('.hint');
+const plates=[...document.querySelectorAll('.pl')],lis=[...document.querySelectorAll('#layers li')],stack=document.getElementById('stack');
+const track=document.getElementById('track');
+function frame(time){
+  measure();
+  for(const k in scenes){const s=scenes[k];if(!reduce)s.p+=(s.t-s.p)*.12;}
+  const h=scenes.hero,w=scenes.words,st=scenes.stack,hz=scenes.hz,gl=scenes.globe;
+  if(h.vis){drawHero(h.p,reduce?0:time);
+    heroCopy.style.cssText=`opacity:${1-clamp(h.p*2.2)};transform:translateY(${-h.p*120}px)`;
+    heroTwo.style.cssText=`opacity:${clamp((h.p-.45)*3)};transform:translateY(${(1-clamp((h.p-.45)*3))*40}px)`;
+    hint.style.opacity=1-clamp(h.p*6);}
+  if(w.vis){const n=Math.round(clamp(w.p*1.15)*wordSpans.length);wordSpans.forEach((s,i)=>s.classList.toggle('on',i<n));}
+  if(st.vis){const p=ease(clamp(st.p*1.25)),gap=Math.min(innerWidth,innerHeight)*(innerWidth<800?.07:.1);
+    stack.style.transform=`rotateX(${mix(62,56,p)}deg) rotateZ(${mix(-45,-30,p)}deg)`;
+    plates.forEach((pl,i)=>pl.style.transform=`translateZ(${i*gap*p+i*4}px)`);
+    const act=Math.min(LAYERS.length-1,Math.floor(clamp(st.p*1.25)*LAYERS.length*.999));lis.forEach((l,i)=>l.classList.toggle('on',p>.02?i<=act:i===0));}
+  if(hz.vis){const max=track.scrollWidth-innerWidth;track.style.transform=`translateX(${-max*ease(clamp(hz.p*1.1))}px)`;}
+  if(gl.vis)drawGlobe(gl.p,reduce?0:time);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* reveals and counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  const b=e.target.querySelector('[data-n]');if(b){const n=+b.dataset.n,d=+(b.dataset.d||0),s=b.dataset.s||'',t0=performance.now();
+    const tick=t=>{const k=reduce?1:clamp((t-t0)/1400);b.textContent=(n*ease(k)).toFixed(d)+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);}
+  io.unobserve(e.target)}),{threshold:.3});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
