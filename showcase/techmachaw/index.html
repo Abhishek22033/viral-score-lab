@@ -3,287 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TechMachaw — marketing maths, made free</title>
-<meta name="claude:search" content="A dark, cinematic, scroll-driven homepage for a marketing, AI and ecommerce guides publication. Scrolling pushes the camera into a glowing circuit lightbulb, opens a narrow slit into a full-screen photo, floats a stack of glass tool slabs and pulls back from an aerial city at night. It resembles an award-gallery style brand film site.">
+<title>TechMachaw — your ad budget, itemised</title>
+<meta name="claude:search" content="An interactive scroll-driven homepage for a marketing, AI and ecommerce guides publication, shaped like a receipt printer. The visitor sets a monthly ad budget, then scrolls while a thermal receipt prints line by line, red leak stamps land on common wasted spend, and each leak links to a free tool that fixes it. It ends with a tear-off coupon for the tools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Lexend:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
-/* VOICE: a brand film you scroll — dark, bold, few words, every one confident.
-   IDEA: the TechMachaw bulb — the camera pushes into the idea, then pulls back to the city it reaches.
-   PICTURE: full-bleed photoreal renders per scene, zoomed, unmasked and moved only by the scroll.
-   COLOUR and TYPE: near-black, white, logo plum #8B3C7F, filament gold #FFC93C; Unbounded display caps, Lexend body.
-   LAYOUT: pinned full-screen scenes, white split panels for contrast, content capped at 1240px. */
-:root{--black:#09060A;--white:#F7F4F6;--plum:#8B3C7F;--gold:#FFC93C;--grey:#9C8E9A;
-  --d:"Unbounded",system-ui,sans-serif;--f:"Lexend",system-ui,sans-serif;color-scheme:dark}
+/* VOICE: a media planner who shows you the bill — blunt, a little funny, exact.
+   IDEA: a thermal receipt for your ad budget, printing itself as you scroll, stamped where money leaks.
+   PICTURE: the printer and its one long white receipt running down the centre of the page.
+   COLOUR and TYPE: logo plum field, receipt white, stamp red, gold for money; Syne display, Plex Mono receipt, DM Sans notes.
+   LAYOUT: three columns — notes, receipt, notes — collapsing to the receipt alone on phones. */
+:root{--plum:#8B3C7F;--deep:#5E2556;--night:#2A0E26;--paper:#FFFFFF;--ink:#1B1418;--red:#D7263D;--gold:#FFC93C;--mist:#F2E3EF;
+  --d:"Syne",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace;--f:"DM Sans",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--black);color:var(--white);font:300 17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--plum);color:#fff;font:400 17px/1.55 var(--f);overflow-x:clip}
 a{color:inherit}
-img{display:block}
-.cap{font-family:var(--d);font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;margin:0}
-.lbl{font:500 13px var(--f);color:var(--gold)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2{font-family:var(--d);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
-.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);background:linear-gradient(rgba(9,6,10,.75),transparent)}
-.nav img{height:26px;width:auto;filter:brightness(0) invert(1)}
-.nav nav{display:flex;gap:26px;font-size:14px;font-weight:400}.nav nav a{text-decoration:none;opacity:.8}.nav nav a:hover{opacity:1;color:var(--gold)}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--black);text-decoration:none;font:500 14px var(--f);border-radius:99px;padding:11px 20px;transition:transform .2s}
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);background:rgba(139,60,127,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav img{height:24px;width:auto;filter:brightness(0) invert(1);display:block}
+.nav nav{display:flex;gap:24px;font-size:15px}.nav nav a{text-decoration:none;opacity:.85}.nav nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);text-decoration:none;font:700 15px var(--f);border-radius:99px;padding:11px 20px;border:0;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn.line{background:transparent;color:var(--white);border:1px solid rgba(247,244,246,.4)}
-a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
 @media(max-width:820px){.nav nav{display:none}.nav img{height:20px}}
 
-.scene{position:relative}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+/* hero + printer */
+.hero{padding:120px max(5vw,18px) 0;text-align:center}
+.hero h1{font-size:clamp(44px,8vw,120px);max-width:12ch;margin:0 auto}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:46ch;margin:20px auto 0;font-size:clamp(17px,1.6vw,20px);color:var(--mist)}
+.ctrl{margin:34px auto 0;max-width:520px;background:var(--deep);border-radius:18px;padding:20px 22px;text-align:left;display:grid;gap:12px}
+.ctrl label{font-weight:500;font-size:15px;color:var(--mist)}
+.ctrl .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ctrl output{font:600 clamp(28px,4vw,40px) var(--m);color:var(--gold);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--gold);height:30px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-height:32px}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.printer{position:relative;z-index:3;width:min(520px,94vw);height:92px;margin:56px auto 0;background:linear-gradient(#2b2329,#141013);border-radius:22px 22px 12px 12px;box-shadow:0 24px 40px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.printer::before{content:"";position:absolute;left:28px;right:28px;bottom:14px;height:9px;border-radius:9px;background:#050405;box-shadow:inset 0 2px 3px #000}
+.printer i{position:absolute;right:26px;top:22px;width:9px;height:9px;border-radius:50%;background:#43e07a;box-shadow:0 0 10px #43e07a;animation:blink 1.4s infinite}
+.printer b{position:absolute;left:28px;top:18px;font:600 12px var(--m);color:#8c7f89}
+@keyframes blink{50%{opacity:.25}}
 
-.hero .bg{object-position:68% 55%;transform-origin:68% 62%}
-.hero .shade{position:absolute;inset:0;background:radial-gradient(circle at 68% 62%,transparent 20%,rgba(9,6,10,.55) 75%)}
-.hero .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#FFE7A3,var(--gold) 35%,var(--plum) 90%);opacity:0}
-.hero .intro{position:absolute;left:max(5vw,18px);top:22vh;max-width:430px;text-shadow:0 2px 14px rgba(9,6,10,.9)}
-.hero .intro p{font-size:clamp(17px,1.4vw,20px);margin:14px 0 22px;color:#ddd2da}
-.word{position:absolute;left:0;right:0;bottom:4vh;display:flex;justify-content:space-between;padding:0 max(3vw,12px);font-family:var(--d);font-weight:900;font-size:clamp(34px,10.6vw,180px);line-height:.8;pointer-events:none}
-.word span{display:inline-block;will-change:transform}
-.hero .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;padding:0 18px}
-.hero .mid .cap{font-size:clamp(34px,6vw,96px);color:var(--black)}
-.hint{position:absolute;right:max(4vw,16px);top:50%;writing-mode:vertical-rl;font-size:12px;color:var(--grey);display:flex;align-items:center;gap:10px}
-.hint::after{content:"";width:1px;height:50px;background:currentColor}
-@media(max-width:700px){.hero .bg{object-position:72% 50%}.hero .intro{top:14vh}.hint{display:none}}
+/* bench: notes | receipt | notes */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) min(440px,88vw) minmax(0,1fr);column-gap:clamp(20px,4vw,64px);padding:0 max(4vw,16px) 0;margin-top:-18px}
+.r{display:contents}
+.paper{grid-column:2;background:var(--paper);color:var(--ink);font:400 14px/1.5 var(--m);padding:10px 26px;position:relative}
+.first{padding-top:34px;animation:feed 1.6s cubic-bezier(.3,.7,.2,1) both .2s;z-index:1}
+@keyframes feed{from{transform:translateY(-70px);clip-path:inset(70px 0 0 0)}to{transform:none;clip-path:inset(0)}}
+.logo{display:block;margin:0 auto 8px;height:30px;width:auto}
+.ctr{text-align:center}
+.rule{border:0;border-top:1.5px dashed #b9aeb6;margin:10px 0}
+.ln{display:flex;justify-content:space-between;gap:12px}
+.ln span:last-child{white-space:nowrap;font-weight:600}
+.ln.minus span:last-child{color:var(--red)}
+.sub{color:#7a6e77;font-size:12px}
+.item{padding-top:18px;padding-bottom:18px;min-height:120px;display:flex;flex-direction:column;justify-content:center}
+.type{clip-path:inset(0 100% 0 0)}
+.r.on .type{clip-path:inset(0);transition:clip-path .9s steps(26)}
+.stamp{position:absolute;right:24px;top:calc(50% + 40px);font:800 22px var(--d);color:var(--red);border:3px solid var(--red);border-radius:6px;padding:2px 10px;letter-spacing:.04em;opacity:0;transform:translateY(-50%) rotate(-14deg) scale(2.4);mix-blend-mode:multiply;pointer-events:none}
+.r.on .stamp{opacity:.88;transform:translateY(-50%) rotate(-14deg) scale(1);transition:transform .35s cubic-bezier(.5,1.8,.5,1) .9s,opacity .2s .9s}
+.r.off .stamp{display:none}
+.note{grid-column:3;align-self:center;max-width:440px;padding:18px 0;opacity:0;transform:translateX(30px);transition:opacity .6s .5s,transform .6s .5s}
+.note.L{grid-column:1;justify-self:end;text-align:right;transform:translateX(-30px)}
+.r.on .note{opacity:1;transform:none}
+.r.off .note{opacity:.5}
+.note big{display:block;font:800 clamp(22px,2.2vw,32px)/1.08 var(--d);letter-spacing:-.01em}
+.note big em{font-style:normal;color:var(--gold)}
+.note p{margin:10px 0 14px;color:var(--mist);font-size:16px}
+.note a{font-weight:700;color:var(--gold);text-decoration:none;border-bottom:1.5px solid rgba(255,201,60,.4)}
+.note a:hover{border-color:var(--gold)}
+.tot{padding-top:16px;padding-bottom:26px}
+.tot .ln{font-size:15px}
+.tot .big{font:600 22px var(--m)}
+.tot .stamp{white-space:nowrap;top:auto;bottom:26px;right:auto;left:50%;font-size:clamp(26px,3vw,34px);transform:translateX(-50%) rotate(-8deg) scale(2.6)}
+.r.on .tot .stamp{transform:translateX(-50%) rotate(-8deg) scale(1)}
+.tot .spacer{height:96px}
+.cut{grid-column:2;position:relative;height:30px;background:var(--paper);color:#9a8e97;font:400 12px var(--m);display:flex;align-items:center;gap:8px;padding:0 14px}
+.cut::after{content:"";flex:1;border-top:1.5px dashed #b9aeb6}
+.coupon{padding-top:6px;padding-bottom:24px}
+.coupon .box{border:2px dashed var(--ink);border-radius:10px;padding:16px}
+.coupon h3{font:800 30px var(--d);margin:0 0 4px;letter-spacing:.01em}
+.coupon ul{list-style:none;padding:0;margin:12px 0}
+.coupon li a{display:flex;justify-content:space-between;gap:8px;padding:6px 0;text-decoration:none;border-bottom:1px dotted #cbbfc8}
+.coupon li a:hover{color:var(--plum)}
+.coupon li a span:last-child{font-weight:600}
+.bars{height:46px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
+.tear{grid-column:2;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 0h16L8 12z' fill='white'/%3E%3C/svg%3E") repeat-x;margin-bottom:24px}
+.fine{grid-column:2;text-align:center;color:var(--mist);font-size:13px;padding-bottom:20px}
+@media(max-width:900px){
+  .bench{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .paper,.cut,.tear,.fine{grid-column:1;width:min(460px,100%)}
+  .note,.note.L{grid-column:1;justify-self:center;text-align:left;width:min(460px,100%);max-width:none;background:var(--paper);color:var(--ink);padding:0 26px 18px;transform:none;opacity:1}
+  .note p{color:#5c5059;font-size:15px}.note big em{color:var(--red)}.note a{color:var(--plum);border-color:rgba(139,60,127,.4)}
+  .note>div{border-left:3px solid var(--plum);padding-left:12px}
+  .note big{font-size:20px}
+  .item{min-height:0;padding-bottom:64px}
+  .item .stamp{top:auto;bottom:14px;font-size:18px;transform:rotate(-10deg) scale(2.4)}
+  .r.on .item .stamp{transform:rotate(-10deg) scale(1)}
+}
 
-.state .pin{display:grid;place-items:center}
-.ghost{position:absolute;top:50%;left:0;translate:0 -50%;white-space:nowrap;font-family:var(--d);font-weight:900;font-size:clamp(120px,22vw,340px);color:transparent;-webkit-text-stroke:1px rgba(180,85,165,.35);will-change:transform}
-.lines{position:relative;padding:0 max(5vw,18px);max-width:1240px;width:100%}
-.lines .ln{overflow:hidden}
-.lines .ln span{display:block;font-family:var(--d);font-weight:800;font-size:clamp(20px,4.6vw,72px);line-height:1.08;letter-spacing:-.02em;transform:translateY(110%)}
-.lines .ln span em{font-style:normal;color:var(--gold)}
+/* meter */
+.meter{position:fixed;left:50%;bottom:16px;z-index:25;translate:-50% 0;display:flex;align-items:center;gap:12px;background:var(--night);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:10px 18px;font-size:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transition:opacity .3s,transform .3s;opacity:0;transform:translateY(20px);pointer-events:none;white-space:nowrap}
+.meter.show{opacity:1;transform:none}
+.meter b{font:600 18px var(--m);color:var(--gold)}
+.meter .bar{width:90px;height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .6s}
+@media(max-width:420px){.meter .bar{display:none}}
 
-.split .pin{background:var(--white);color:var(--black)}
-.split .txt{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30%;padding:0 max(5vw,18px)}
-.split .txt .cap{font-size:clamp(30px,4.4vw,72px)}
-.split .txt p{max-width:30ch;justify-self:end;color:#4b3f49;margin:0}
-.slit{position:absolute;inset:0;clip-path:inset(18% 46% 18% 46% round 4px)}
-.slit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slit::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(9,6,10,.8));pointer-events:none}
-.slit .over{position:absolute;left:max(5vw,18px);bottom:10vh;max-width:640px;opacity:0;z-index:2}
-.slit .over .cap{font-size:clamp(34px,5.4vw,84px);color:var(--white)}
-@media(max-width:800px){.split .txt{grid-template-columns:1fr;align-content:space-between;padding-block:14vh 8vh;gap:0}.split .txt p{justify-self:start}}
+.end{background:var(--night);padding:clamp(80px,12vw,170px) max(5vw,18px);text-align:center}
+.end h2{font-size:clamp(40px,7vw,104px);max-width:14ch;margin:0 auto}
+.end h2 span{color:var(--gold)}
+.end .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.end .btn{font-size:16px;padding:15px 26px}
+footer{background:var(--night);border-top:1px solid rgba(255,255,255,.1);padding:26px max(5vw,18px) 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#b9a5b5;font-size:14px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:#fff}
 
-.tools .bg{object-position:60% 50%}
-.tools .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,6,10,.92) 0%,rgba(9,6,10,.6) 45%,rgba(9,6,10,0) 75%)}
-.tools .box{position:absolute;left:max(5vw,18px);top:50%;translate:0 -50%;width:min(560px,90vw)}
-.tools .box>.cap{font-size:clamp(24px,3vw,44px);margin:10px 0 28px}
-.tl{position:relative;height:250px}
-.tl a{position:absolute;inset:0;text-decoration:none;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s;pointer-events:none}
-.tl a.on{opacity:1;transform:none;pointer-events:auto}
-.tl b{display:block;font-family:var(--d);font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,60px);line-height:.95;letter-spacing:-.02em}
-.tl small{display:block;color:#d8ccd5;font-size:17px;margin:16px 0 18px;max-width:34ch}
-.tl i{font-style:normal;color:var(--gold);font-weight:500}
-.dots{display:flex;gap:8px;margin-top:8px}.dots i{width:28px;height:3px;background:rgba(247,244,246,.25);border-radius:2px;transition:background .3s}.dots i.on{background:var(--gold)}
-@media(max-width:700px){.tools .veil{background:linear-gradient(0deg,rgba(9,6,10,.95) 35%,rgba(9,6,10,.2) 80%)}.tools .box{top:auto;bottom:5vh;translate:none}.tl{height:220px}}
-
-.city .veil{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(9,6,10,.8),rgba(9,6,10,.15) 70%)}
-.city .copy{position:absolute;left:max(5vw,18px);top:46%;translate:0 -50%;max-width:620px}
-.city .big{font-size:clamp(64px,14vw,230px)}
-.city p{font-size:clamp(17px,1.5vw,21px);color:#e5dbe2;max-width:34ch;margin:16px 0 24px}
-.nums{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(247,244,246,.2);background:rgba(9,6,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.nums div{padding:18px max(2vw,14px)}
-.nums b{display:block;font-family:var(--d);font-weight:800;font-size:clamp(26px,3.4vw,52px);line-height:1;color:var(--gold);white-space:nowrap}
-.nums span{font-size:14px;color:#d8ccd5}
-@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{padding:12px 14px}.city .copy{top:12vh;translate:none}}
-
-.hz .pin{display:flex;flex-direction:column;justify-content:center;gap:5vh}
-.hz .head{padding:0 max(5vw,18px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.hz .head .cap{font-size:clamp(30px,4.4vw,68px);max-width:12ch}
-.track{display:flex;gap:20px;padding:0 max(5vw,18px);width:max-content;will-change:transform}
-.card{width:min(80vw,440px);height:min(52vh,420px);border-radius:6px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;background:#140D13;border:1px solid #2a1c28;text-decoration:none;transition:border-color .2s,background .2s}
-.card:hover{border-color:var(--gold);background:#1b1119}
-.card h3{font-family:var(--d);font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.2vw,30px);line-height:1;margin:10px 0 14px;letter-spacing:-.01em}
-.card p{margin:0;color:#cdbfca;font-size:16px}
-.card .go{color:var(--gold);font-weight:500}
-.card.hot{background:var(--plum);border-color:var(--plum)}.card.hot p{color:#f3e3ef}.card.hot .lbl,.card.hot .go{color:#fff}
-
-.cta{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden}
-.cta .bg{object-position:68% 55%;filter:brightness(.4) saturate(1.2)}
-.cta .in{position:relative;padding:0 18px}
-.cta .cap{font-size:clamp(36px,7.4vw,124px)}
-.cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
-.cta .btn{font-size:16px;padding:16px 26px}
-footer{border-top:1px solid #2a1c28;padding:28px 0 36px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--grey);font-size:14px}
-footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--white)}
-
-.rev{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}.rev.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.first{animation:none}.type,.r .type{clip-path:none!important;transition:none!important}.stamp,.note{transition:none!important}.printer i{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="nav">
-  <a href="#top" aria-label="TechMachaw home"><img src="logo.png" alt="TechMachaw" width="360" height="78"></a>
+  <a href="https://techmachaw.com/" aria-label="TechMachaw home"><img src="logo.png" alt="TechMachaw" width="360" height="78"></a>
   <nav><a href="https://techmachaw.com/blog/">Blog</a><a href="https://techmachaw.com/tools/">Tools</a><a href="https://techmachaw.com/about-techmachaw/">About</a><a href="https://techmachaw.com/contact-us/">Contact</a></nav>
   <a class="btn" href="https://techmachaw.com/your-free-media-planning-playbook/">Free playbook</a>
 </header>
 
-<section class="scene hero" id="top" data-scene="hero" style="height:300vh">
-  <div class="pin">
-    <img class="bg" id="heroImg" src="img/bulb.jpg" alt="A glass lightbulb with a glowing circuit board inside, lit in plum">
-    <div class="shade"></div>
-    <div class="intro" id="heroIntro">
-      <span class="lbl">Marketing, AI and ecommerce guides</span>
-      <p>Free tools and straight answers for media planners, performance marketers and Amazon sellers.</p>
-      <a class="btn line" href="https://techmachaw.com/tools/">Explore the tools →</a>
-    </div>
-    <div class="word" id="word" aria-label="TechMachaw"></div>
-    <div class="flash" id="flash"></div>
-    <div class="mid" id="mid"><h1 class="cap">Marketing maths,<br>made free.</h1></div>
-    <div class="hint" id="hint">Scroll</div>
+<section class="hero">
+  <h1>Your ad budget, <span>itemised.</span></h1>
+  <p>Set a monthly budget, then scroll. The receipt prints where a typical campaign's money really goes, and which free tool plugs each leak.</p>
+  <div class="ctrl">
+    <div class="row"><label for="bud">Monthly ad budget</label><output id="budOut">₹5,00,000</output></div>
+    <input type="range" id="bud" min="0" max="100" step="1" value="50" aria-label="Monthly ad budget">
+    <label class="chk"><input type="checkbox" id="amz" checked> I also sell on Amazon</label>
   </div>
+  <div class="printer" aria-hidden="true"><b>TM-80 · printing</b><i></i></div>
 </section>
 
-<section class="scene state" data-scene="state" style="height:240vh">
-  <div class="pin">
-    <div class="ghost" id="ghost">Measure everything · Measure everything ·</div>
-    <div class="lines" id="lines">
-      <div class="ln"><span>Most budgets are not lost</span></div>
-      <div class="ln"><span>in the creative.</span></div>
-      <div class="ln"><span>They are lost in a <em>spreadsheet</em></span></div>
-      <div class="ln"><span>nobody checked.</span></div>
-    </div>
+<main class="bench" id="bench"></main>
+
+<div class="meter" id="meter" aria-live="polite"><span>Leaked so far</span><b id="mAmt">₹0</b><span class="bar"><i id="mBar"></i></span></div>
+
+<section class="end">
+  <h2>Fix the leaks before <span>next month's bill.</span></h2>
+  <div class="row">
+    <a class="btn" href="https://techmachaw.com/your-free-media-planning-playbook/">Get the free media planning playbook →</a>
+    <a class="btn line" href="https://www.instagram.com/techmachaw/">Follow @techmachaw</a>
   </div>
 </section>
-
-<section class="scene split" data-scene="split" style="height:300vh">
-  <div class="pin">
-    <div class="txt"><h2 class="cap">Eight years<br>inside ad<br>agencies.</h2><p>Media plans, frequency caps, broken tracking links, fee tables. The work behind every campaign, written down so you can skip the mistakes.</p></div>
-    <div class="slit" id="slit">
-      <img src="img/desk.jpg" alt="A desk at night with a laptop showing charts and a printed media plan">
-      <div class="over" id="over"><span class="lbl">The TechMachaw way</span><h2 class="cap" style="margin-top:10px">Now the playbook is free.</h2></div>
-    </div>
-  </div>
-</section>
-
-<section class="scene tools" data-scene="tools" style="height:420vh">
-  <div class="pin">
-    <img class="bg" id="toolsImg" src="img/slabs.jpg" alt="">
-    <div class="veil"></div>
-    <div class="box">
-      <span class="lbl">The free toolkit</span>
-      <h2 class="cap">No sign-up. No spreadsheet.</h2>
-      <div class="tl" id="tl"></div>
-      <div class="dots" id="dots"></div>
-    </div>
-  </div>
-</section>
-
-<section class="scene city" data-scene="city" style="height:300vh">
-  <div class="pin">
-    <img class="bg" id="cityImg" src="img/city.jpg" alt="Aerial view of a city at night, streets glowing gold">
-    <div class="veil"></div>
-    <div class="copy" id="cityCopy">
-      <h2 class="cap big">Reach.</h2>
-      <p>New people, not the same people twice. See where your plan stops finding new eyes, before the money is spent.</p>
-      <a class="btn" href="https://techmachaw.com/tools/reach-frequency-calculator/">Open the reach calculator →</a>
-    </div>
-    <div class="nums">
-      <div><b>8+</b><span>years inside ad agencies</span></div>
-      <div><b>10</b><span>free social media tools</span></div>
-      <div><b>3</b><span>free Amazon seller tools</span></div>
-      <div><b>₹0</b><span>to use any of them</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="scene hz" data-scene="hz" style="height:320vh">
-  <div class="pin">
-    <div class="head"><h2 class="cap">Inside the guides.</h2><a class="btn line" href="https://techmachaw.com/blog/">Read the blog →</a></div>
-    <div class="track" id="track"></div>
-  </div>
-</section>
-
-<section class="cta">
-  <img class="bg" src="img/bulb.jpg" alt="">
-  <div class="in">
-    <h2 class="cap rev">Plan your next<br>campaign in<br>ten minutes.</h2>
-    <div class="row rev">
-      <a class="btn" href="https://techmachaw.com/your-free-media-planning-playbook/">Get the free media planning playbook →</a>
-      <a class="btn line" href="https://www.instagram.com/techmachaw/">Follow @techmachaw</a>
-    </div>
-  </div>
-</section>
-
-<footer><div class="wrap">
-  <span>© 2026 TechMachaw. Marketing, AI and ecommerce guides.</span>
+<footer>
+  <span>© 2026 TechMachaw. Marketing, AI and ecommerce guides by a strategist with eight years inside ad agencies.</span>
   <nav><a href="https://techmachaw.com/tools/">Tools</a><a href="https://techmachaw.com/blog/">Blog</a><a href="https://techmachaw.com/about-techmachaw/">About</a><a href="https://techmachaw.com/contact-us/">Contact</a></nav>
-</div></footer>
+</footer>
 
 <script>
 {
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const mix=(a,b,t)=>a+(b-a)*t;
-const seg=(p,a,b)=>clamp((p-a)/(b-a));
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T='https://techmachaw.com';
 const $=id=>document.getElementById(id);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-$('word').innerHTML=[...'TECHMACHAW'].map(c=>`<span>${c}</span>`).join('');
-const letters=[...$('word').children];
+/* illustrative leak model */
+const LEAKS=[
+  {k:'freq',line:'Same people, 9th view',sub:'frequency above 8',rate:.18,side:'R',
+   big:a=>`<em>${a}</em> shown to people who had already seen the ad eight times.`,
+   p:'Past a frequency of about four, most extra spend buys repeat views, not new people.',tool:['Reach & Frequency Calculator','/tools/reach-frequency-calculator/']},
+  {k:'utm',line:'Sales with no source',sub:'missing or broken UTMs',rate:.09,side:'L',
+   big:a=>`<em>${a}</em> of results nobody can trace back to an ad.`,
+   p:'Untagged clicks land in "direct" and "unassigned", so your best ad can look like your worst.',tool:['UTM Campaign Builder','/tools/utm-campaign-builder/']},
+  {k:'rep',line:'Manual reports, 24 h',sub:'24 h × ₹600 an hour',fixed:14400,side:'R',
+   big:a=>`<em>24 hours</em> a month copying numbers into spreadsheets.`,
+   p:'At ₹600 an hour, that is ₹14,400 of someone\'s time, every month, before anyone acts on it.',tool:['Free Ads Dashboard','/free-ads-dashboard/']},
+  {k:'geo',line:'Clicks AI could send free',sub:'invisible to AI search',rate:.04,side:'L',
+   big:a=>`<em>${a}</em> paid for clicks AI search could have sent you free.`,
+   p:'If ChatGPT and AI answers cannot read your site, you buy traffic a competitor gets for nothing.',tool:['GEO Readiness Score','/tools/geo-readiness-score/']},
+  {k:'amz',line:'Amazon fees not planned',sub:'referral + FBA fees',rate:.07,side:'R',amazon:true,
+   big:a=>`<em>${a}</em> in Amazon fees nobody put in the plan.`,
+   p:'Fees come out after the sale, so ROAS looks healthy while the margin quietly disappears.',tool:['Amazon Seller Tools','/tools/amazon-seller-tools/']}];
 
-const TOOLS=[
-  ['Reach & frequency calculator','How many people a budget reaches, and how often they see you.','/tools/reach-frequency-calculator/'],
-  ['UTM campaign builder','Clean tracking links your analytics can actually read.','/tools/utm-campaign-builder/'],
-  ['Free ads dashboard','Meta and Google results, side by side, on one page.','/free-ads-dashboard/'],
-  ['GEO readiness score','Check whether AI search engines can find and quote you.','/tools/geo-readiness-score/'],
-  ['Amazon seller tools','Fees, size tiers and the profit left after both.','/tools/amazon-seller-tools/']];
-$('tl').innerHTML=TOOLS.map(t=>`<a href="${T}${t[2]}"><b>${t[0]}</b><small>${t[1]}</small><i>Open the tool →</i></a>`).join('');
-$('dots').innerHTML=TOOLS.map(()=>'<i></i>').join('');
-const tl=[...document.querySelectorAll('#tl a')],dots=[...document.querySelectorAll('#dots i')];
+let budget=500000,amazon=true;
+try{const s=JSON.parse(localStorage.getItem('tm-receipt')||'null');if(s){budget=s.b||budget;amazon=s.a!==false}}catch(e){}
+const toSlider=b=>Math.round(Math.log(b/50000)/Math.log(100)*100);
+const fromSlider=v=>{const raw=50000*Math.pow(100,v/100),mag=Math.pow(10,Math.floor(Math.log10(raw))-1);return Math.round(raw/mag)*mag};
+$('bud').value=toSlider(budget);$('amz').checked=amazon;
 
-const CARDS=[
-  ['Media planning','Reach curves, frequency caps and plans a finance team will sign off.','/blog/',''],
-  ['Performance marketing','Tracking that holds up, so every rupee lands in the right report.','/tools/utm-campaign-builder/',''],
-  ['Amazon and ecommerce','Referral fees, FBA size tiers and the 2026 fee tables.','/tools/amazon-fba-fee-tables/','hot'],
-  ['AI tools for marketers','Only the ones that save an hour this week, like the free reel maker.','/tools/free-reel-maker/',''],
-  ['What just changed','Platform updates explained the week they land, with what to do next.','/blog/','']];
-$('track').innerHTML=CARDS.map(c=>`<a class="card ${c[3]}" href="${T}${c[2]}"><div><span class="lbl">Guide</span><h3>${c[0]}</h3><p>${c[1]}</p></div><span class="go">Read →</span></a>`).join('');
+const today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const amt=L=>L.amazon&&!amazon?0:(L.fixed||budget*L.rate);
 
-const scenes={};
-document.querySelectorAll('[data-scene]').forEach(el=>scenes[el.dataset.scene]={el,p:0,t:0,vis:false});
-function measure(){const vh=innerHeight;
-  for(const k in scenes){const s=scenes[k],r=s.el.getBoundingClientRect(),tot=s.el.offsetHeight-vh;
-    s.t=clamp(-r.top/Math.max(1,tot));s.vis=r.bottom>-50&&r.top<vh+50;if(reduce)s.p=s.t;}}
+$('bench').innerHTML=`
+<div class="r on"><div class="paper first ctr">
+  <img class="logo" src="logo.png" alt="TechMachaw" width="138" height="30">
+  <div>CAMPAIGN RECEIPT</div><div class="sub">${today} · one month · Meta + Google</div>
+  <hr class="rule">
+  <div class="ln"><span>Budget</span><span data-v="budget"></span></div>
+  <hr class="rule"></div></div>
+${LEAKS.map(L=>`<div class="r" data-k="${L.k}">
+  <div class="paper item"><div class="type"><div class="ln minus"><span>${L.line}</span><span data-v="${L.k}"></span></div><div class="sub">${L.sub}</div></div><div class="stamp">LEAK</div></div>
+  <div class="note ${L.side}"><div><big data-b="${L.k}"></big><p>${L.p}</p><a href="${T}${L.tool[1]}">Plug it: ${L.tool[0]} →</a></div></div>
+</div>`).join('')}
+<div class="r" data-k="tot"><div class="paper tot">
+  <hr class="rule">
+  <div class="type"><div class="ln"><span>Leaked</span><span data-v="leak"></span></div>
+  <div class="ln"><span>Actually working</span><span data-v="work"></span></div></div>
+  <div class="spacer"></div><div class="stamp" data-v="pct"></div></div></div>
+<div class="cut">✂ cut here</div>
+<div class="r on"><div class="paper coupon"><div class="box">
+  <h3>COUPON</h3><div class="sub">All five leak-pluggers · ₹0 · no sign-up · never expires</div>
+  <ul>${LEAKS.map(L=>`<li><a href="${T}${L.tool[1]}"><span>${L.tool[0]}</span><span>₹0</span></a></li>`).join('')}</ul>
+  <div class="bars"></div><div class="sub ctr">TM-0000-FREE</div></div></div></div>
+<div class="tear"></div>
+<div class="fine">Leak rates are illustrative for a typical campaign, not your data. The tools show your real numbers.</div>`;
 
-const heroImg=$('heroImg'),intro=$('heroIntro'),flash=$('flash'),mid=$('mid'),hint=$('hint');
-const ghost=$('ghost'),lines=[...document.querySelectorAll('#lines .ln span')];
-const slit=$('slit'),slitImg=slit.querySelector('img'),over=$('over');
-const toolsImg=$('toolsImg'),cityImg=$('cityImg'),cityCopy=$('cityCopy'),track=$('track');
-
-function frame(){
-  measure();for(const k in scenes){const s=scenes[k];if(!reduce)s.p+=(s.t-s.p)*.1;}
-  const {hero:h,state:st,split:sp,tools:to,city:ci,hz}=scenes;
-  if(h.vis){const p=h.p,z=ease(seg(p,0,.85)),sp2=seg(p,.05,.6);
-    heroImg.style.transform=`scale(${mix(1,2.6,z)})`;
-    intro.style.cssText=`opacity:${1-seg(p,0,.18)};transform:translateY(${-p*160}px)`;
-    hint.style.opacity=1-seg(p,0,.1);
-    letters.forEach((l,i)=>{const d=(i-4.5)/4.5;l.style.transform=`translate(${d*sp2*60}vw,${-sp2*20}vh)`;l.style.opacity=1-seg(p,.2,.55)});
-    flash.style.opacity=seg(p,.6,.85);mid.style.opacity=seg(p,.78,.95);}
-  if(st.vis){const p=st.p;ghost.style.transform=`translateX(${mix(5,-55,p)}%)`;
-    lines.forEach((l,i)=>{const k=ease(seg(p,.08+i*.12,.3+i*.12));l.style.transform=`translateY(${(1-k)*110}%)`});}
-  if(sp.vis){const p=ease(seg(sp.p,.1,.8)),m=innerWidth<800;
-    const t=mix(m?34:18,0,p),s=mix(m?40:46,0,p),b=mix(m?34:18,0,p);
-    slit.style.clipPath=`inset(${t}% ${s}% ${b}% ${s}% round ${mix(4,0,p)}px)`;
-    slitImg.style.transform=`scale(${mix(1.25,1,p)})`;
-    const o=seg(sp.p,.75,.95);over.style.cssText=`opacity:${o};transform:translateY(${(1-o)*40}px)`;}
-  if(to.vis){const p=to.p;toolsImg.style.transform=`translateX(${innerWidth>800?16:0}%) scale(${mix(1.25,1.02,ease(p))}) translateY(${mix(3,-3,p)}%)`;
-    const a=Math.min(TOOLS.length-1,Math.floor(seg(p,.05,.95)*TOOLS.length));tl.forEach((x,i)=>x.classList.toggle('on',i===a));dots.forEach((x,i)=>x.classList.toggle('on',i<=a));}
-  if(ci.vis){const p=ci.p,k=ease(seg(p,0,.8));cityImg.style.transform=`scale(${mix(2.8,1,k)}) rotate(${mix(8,0,k)}deg)`;cityCopy.style.opacity=seg(p,.15,.4);}
-  if(hz.vis){const max=Math.max(0,track.scrollWidth-innerWidth);track.style.transform=`translateX(${-max*ease(seg(hz.p,.05,.95))}px)`;}
-  requestAnimationFrame(frame);
+const rows=[...document.querySelectorAll('.r[data-k]')];
+function place(){const wide=innerWidth>900;let row=1;for(const c of $('bench').children){(c.classList.contains('r')?[...c.children]:[c]).forEach(k=>k.style.gridRow=wide?String(row):'');row++}}
+place();addEventListener('resize',place);
+function render(){
+  $('budOut').textContent=inr(budget);
+  const tot=LEAKS.reduce((s,L)=>s+amt(L),0),pct=Math.round(tot/budget*100);
+  const set=(k,v)=>document.querySelectorAll(`[data-v="${k}"]`).forEach(e=>e.textContent=v);
+  set('budget',inr(budget));
+  LEAKS.forEach(L=>{const a=amt(L);set(L.k,a?'−'+inr(a):inr(0));
+    document.querySelector(`[data-b="${L.k}"]`).innerHTML=a?L.big(inr(a)):'Not selling on Amazon? This line stays at ₹0.';
+    document.querySelector(`.r[data-k="${L.k}"]`).classList.toggle('off',!a);});
+  set('leak','−'+inr(tot));set('work',inr(Math.max(0,budget-tot)));set('pct',`LEAKED ${pct}%`);
+  meter();
 }
-requestAnimationFrame(frame);
+function meter(){
+  const got=LEAKS.filter(L=>document.querySelector(`.r[data-k="${L.k}"]`).classList.contains('on')).reduce((s,L)=>s+amt(L),0);
+  $('mAmt').textContent=inr(got)+' of '+inr(budget);$('mBar').style.width=Math.min(100,got/budget*100*2.5)+'%';
+}
+function save(){try{localStorage.setItem('tm-receipt',JSON.stringify({b:budget,a:amazon}))}catch(e){}}
+$('bud').addEventListener('input',e=>{budget=fromSlider(+e.target.value);render();save()});
+$('amz').addEventListener('change',e=>{amazon=e.target.checked;render();save()});
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});
-document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.parentElement.classList.add('on');io.unobserve(e.target);setTimeout(meter,950)}}),{rootMargin:'0px 0px -30% 0px'});
+rows.forEach(r=>reduce?r.classList.add('on'):io.observe(r.firstElementChild));
+const mio=new IntersectionObserver(es=>es.forEach(e=>$('meter').classList.toggle('show',e.isIntersecting)),{rootMargin:'-40% 0px -40% 0px'});
+mio.observe($('bench'));
+render();
 }
 </script>
 </body>
